@@ -275,7 +275,7 @@ export interface RoutineSafetyEvent {
 export interface AppNotification {
   id: string;
   userId: string;
-  category: 'Health Warning' | 'Wellness' | 'Cycle' | 'Safe Passage' | 'SOS' | 'Caregiver' | 'Routine Safety';
+  category: 'Health Warning' | 'Wellness' | 'Cycle' | 'Safe Passage' | 'SOS' | 'Caregiver' | 'Routine Safety' | 'Medication';
   title: string;
   message: string;
   createdAt: string;
@@ -312,3 +312,54 @@ export interface CompanionMessage {
   ttsSupported?: boolean;
   ttsNotice?: string;
 }
+
+export type MealTiming = 'Before food' | 'After food' | 'With water' | 'Bedtime';
+export type DoseStatus = 'Taken' | 'Due Soon' | 'Upcoming' | 'Missed' | 'Skipped';
+
+export interface MedicationItem {
+  id: string;
+  userId: string;
+  name: string;
+  dosage: string;
+  appearance: string; // e.g. "Small white round tablet"
+  purposePlain: string; // plain-language reason from prescription
+  mealTiming: MealTiming;
+  scheduledTimes: string[]; // "HH:MM" 24-hour local slots
+  graceMinutes: number;
+  criticalMedication: boolean;
+  notifyCaregiverOnMiss: boolean;
+  prescribedBy?: string;
+  isSampleData?: boolean;
+}
+
+export interface MedicationDoseLog {
+  id: string;
+  userId: string;
+  medicationId: string;
+  date: string; // YYYY-MM-DD
+  scheduledTime: string; // HH:MM
+  status: 'Taken' | 'Missed' | 'Skipped';
+  loggedAt: string;
+  delayMinutes?: number;
+  note?: string;
+}
+
+export interface MedicationSlotEvaluation {
+  medication: MedicationItem;
+  scheduledTime: string;
+  status: DoseStatus;
+  minutesDelta: number; // negative = minutes until due; positive = minutes past scheduled
+  loggedAt?: string;
+  earlyWarningReason?: string;
+}
+
+export interface MedicationTimeWindowPrediction {
+  windowLabel: 'Morning (05:00–11:59)' | 'Afternoon (12:00–16:59)' | 'Evening (17:00–20:59)' | 'Night (21:00–04:59)';
+  adherenceRatePercent: number;
+  averageDelayMinutes: number;
+  missedCount: number;
+  riskLevel: 'Low' | 'Watch' | 'High';
+  recommendedNudgeTime?: string;
+  insight: string;
+}
+

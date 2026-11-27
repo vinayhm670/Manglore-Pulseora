@@ -14,6 +14,7 @@ import {
 import { store } from './server/store.ts';
 import {
   generateCompanionReply,
+  generateMedicationGuidance,
   synthesizeCompanionSpeech,
   transcribeCompanionAudio,
 } from './server/ai.ts';
@@ -23,10 +24,17 @@ import {
   evaluateEarlyWarning,
 } from './src/lib/healthEngine.ts';
 import { evaluateRoutineSafety, filterPatientDataForRole } from './src/lib/safetyEngine.ts';
+import {
+  evaluateMedicationSchedule,
+  predictAdherenceAndOptimalTimes,
+} from './src/lib/medicationEngine.ts';
 import { LANGUAGE_CAPABILITIES } from './src/lib/language.ts';
 import type {
   ConsentSettings,
   LanguagePreference,
+  MealTiming,
+  MedicationDoseLog,
+  MedicationItem,
   MenstrualCycleEntry,
   MentalWellnessEntry,
   RoutineSafetyConfig,
@@ -236,6 +244,23 @@ async function startServer() {
       .filter((n) => n.userId === viewer.id || n.userId === patientId)
       .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
 
+    const canSeeMedications =
+      viewer.id === patientId ||
+      (viewer.role === 'caregiver'
+        ? consent.shareAlertsWithCaregiver || consent.shareVitalsWithCaregiver
+        : consent.shareAlertsWithDoctor || consent.shareVitalsWithDoctor);
+
+    const medications = canSeeMedications
+      ? store.data.medications.filter((m) => m.userId === patientId)
+      : [];
+    const doseLogs = canSeeMedications
+      ? store.data.doseLogs
+          .filter((d) => d.userId === patientId)
+          .sort((a, b) => Date.parse(b.loggedAt) - Date.parse(a.loggedAt))
+      : [];
+    const medicationEvaluations = evaluateMedicationSchedule(medications, doseLogs, new Date());
+    const medicationPredictions = predictAdherenceAndOptimalTimes(medications, doseLogs);
+
     res.json({
       patient,
       consent,
@@ -254,6 +279,10 @@ async function startServer() {
       safeSpaceReports: store.data.safeSpaceReports,
       routineConfig: viewer.id === patientId ? store.getRoutineConfig(patientId) : null,
       routineEvents: store.data.routineEvents.filter((e) => e.userId === patientId),
+      medications,
+      doseLogs,
+      medicationEvaluations,
+      medicationPredictions,
       notifications,
       languageCapabilities: LANGUAGE_CAPABILITIES,
     });
@@ -803,6 +832,312 @@ async function startServer() {
     res.json({ patients: linked });
   });
 
+  // --- SeniorCare Tablet Reminders & Adherence Prediction ---
+  app.post('/api/medications/:patientId', requireAuth, (req: AuthenticatedRequest, res) => {
+    const patientId = String(req.params.patientId);
+    const scope = checkPatientScope(req, patientId, 'selfOnly');
+    if (!scope.ok) {
+      res.status(scope.status).json({ error: scope.error });
+      return;
+    }
+    const body = req.body ?? {};
+    const name = typeof body.name === 'string' ? body.name.trim() : '';
+    const dosage = typeof body.dosage === 'string' ? body.dosage.trim() : '';
+    const appearance = typeof body.appearance === 'string' ? body.appearance.trim() : '';
+    const purposePlain = typeof body.purposePlain === 'string' ? body.purposePlain.trim() : '';
+    const allowedMealTimings: MealTiming[] = ['Before food', 'After food', 'With water', 'Bedtime'];
+    const mealTiming: MealTiming = allowedMealTimings.includes(body.mealTiming) ? body.mealTiming : 'After food';
+    const rawSlots: unknown[] = Array.isArray(body.scheduledTimes) ? body.scheduledTimes : [body.scheduledTimes];
+    const scheduledTimes = rawSlots
+      .map((s) => (typeof s === 'string' ? s.trim() : ''))
+      .filter((s) => /^([01]\d|2[0-3]):[0-5]\d$/.test(s));
+
+    if (!name || !dosage || scheduledTimes.length === 0) {
+      res.status(400).json({
+        error: 'Tablet name, dosage, and at least one valid HH:MM scheduled time are required.',
+      });
+      return;
+    }
+
+    const graceMinutes = Math.min(180, Math.max(10, Number(body.graceMinutes) || 30));
+    const item: MedicationItem = {
+      id: `med-${crypto.randomUUID().slice(0, 8)}`,
+      userId: patientId,
+      name,
+      dosage,
+      appearance: appearance || 'Standard tablet (verify strip label)',
+      purposePlain: purposePlain || 'Daily scheduled tablet',
+      mealTiming,
+      scheduledTimes: Array.from(new Set(scheduledTimes)).sort(),
+      graceMinutes,
+      criticalMedication: Boolean(body.criticalMedication),
+      notifyCaregiverOnMiss: Boolean(body.notifyCaregiverOnMiss),
+      prescribedBy: typeof body.prescribedBy === 'string' && body.prescribedBy.trim() ? body.prescribedBy.trim() : undefined,
+      isSampleData: false,
+    };
+
+    store.data.medications.unshift(item);
+    store.save();
+    store.logAudit(req.authUser!.id, req.authUser!.role, 'MEDICATION_ADDED', item.name, 'Allowed');
+
+    const meds = store.data.medications.filter((m) => m.userId === patientId);
+    const logs = store.data.doseLogs.filter((l) => l.userId === patientId);
+    res.status(201).json({
+      medication: item,
+      evaluations: evaluateMedicationSchedule(meds, logs, new Date()),
+      predictions: predictAdherenceAndOptimalTimes(meds, logs),
+    });
+  });
+
+  app.delete('/api/medications/:patientId/:medId', requireAuth, (req: AuthenticatedRequest, res) => {
+    const patientId = String(req.params.patientId);
+    const medId = String(req.params.medId);
+    const scope = checkPatientScope(req, patientId, 'selfOnly');
+    if (!scope.ok) {
+      res.status(scope.status).json({ error: scope.error });
+      return;
+    }
+    const existing = store.data.medications.find((m) => m.id === medId && m.userId === patientId);
+    if (!existing) {
+      res.status(404).json({ error: 'Medication not found.' });
+      return;
+    }
+    store.data.medications = store.data.medications.filter((m) => !(m.id === medId && m.userId === patientId));
+    store.data.doseLogs = store.data.doseLogs.filter((l) => !(l.medicationId === medId && l.userId === patientId));
+    store.save();
+    store.logAudit(req.authUser!.id, req.authUser!.role, 'MEDICATION_REMOVED', existing.name, 'Allowed');
+    res.json({ ok: true });
+  });
+
+  app.post('/api/medications/:patientId/log-dose', requireAuth, (req: AuthenticatedRequest, res) => {
+    const patientId = String(req.params.patientId);
+    const scope = checkPatientScope(req, patientId, 'selfOnly');
+    if (!scope.ok) {
+      res.status(scope.status).json({ error: scope.error });
+      return;
+    }
+    const body = req.body ?? {};
+    const medicationId = typeof body.medicationId === 'string' ? body.medicationId.trim() : '';
+    const scheduledTime = typeof body.scheduledTime === 'string' ? body.scheduledTime.trim() : '';
+    const status = body.status === 'Skipped' ? 'Skipped' : body.status === 'Taken' ? 'Taken' : null;
+    if (!medicationId || !/^([01]\d|2[0-3]):[0-5]\d$/.test(scheduledTime) || !status) {
+      res.status(400).json({ error: 'Valid medicationId, scheduledTime (HH:MM), and status (Taken/Skipped) are required.' });
+      return;
+    }
+    const med = store.data.medications.find((m) => m.id === medicationId && m.userId === patientId);
+    if (!med) {
+      res.status(404).json({ error: 'Medication not found.' });
+      return;
+    }
+
+    const now = new Date();
+    const todayDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const targetDate = typeof body.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.date) ? body.date : todayDate;
+
+    const [sH, sM] = scheduledTime.split(':').map(Number);
+    const scheduledMin = sH * 60 + sM;
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const delayMinutes = status === 'Taken' ? Math.max(0, nowMin - scheduledMin) : undefined;
+
+    const existingIdx = store.data.doseLogs.findIndex(
+      (l) => l.userId === patientId && l.medicationId === medicationId && l.date === targetDate && l.scheduledTime === scheduledTime
+    );
+
+    const logEntry: MedicationDoseLog = {
+      id: existingIdx >= 0 ? store.data.doseLogs[existingIdx].id : `dl-${crypto.randomUUID().slice(0, 8)}`,
+      userId: patientId,
+      medicationId,
+      date: targetDate,
+      scheduledTime,
+      status,
+      loggedAt: now.toISOString(),
+      delayMinutes,
+      note: typeof body.note === 'string' && body.note.trim() ? body.note.trim() : undefined,
+    };
+
+    if (existingIdx >= 0) {
+      store.data.doseLogs[existingIdx] = logEntry;
+    } else {
+      store.data.doseLogs.unshift(logEntry);
+    }
+
+    store.data.notifications.unshift({
+      id: `notif-${crypto.randomUUID().slice(0, 8)}`,
+      userId: patientId,
+      category: 'Medication',
+      title: status === 'Taken' ? `Tablet taken: ${med.name}` : `Tablet skipped: ${med.name}`,
+      message:
+        status === 'Taken'
+          ? `Confirmed ${med.dosage} (${med.scheduledTimes.includes(scheduledTime) ? scheduledTime : med.scheduledTimes[0]} · ${med.mealTiming}).`
+          : `Marked ${scheduledTime} dose as skipped. Monitor and consult your doctor if missed twice.`,
+      createdAt: now.toISOString(),
+      read: false,
+      deliveryState: 'Delivered',
+    });
+
+    store.save();
+    store.logAudit(req.authUser!.id, req.authUser!.role, `MEDICATION_${status.toUpperCase()}`, `${med.name}@${scheduledTime}`, 'Allowed');
+
+    const meds = store.data.medications.filter((m) => m.userId === patientId);
+    const logs = store.data.doseLogs.filter((l) => l.userId === patientId);
+    res.json({
+      log: logEntry,
+      evaluations: evaluateMedicationSchedule(meds, logs, new Date()),
+      predictions: predictAdherenceAndOptimalTimes(meds, logs),
+    });
+  });
+
+  app.post('/api/medications/:patientId/check-reminders', requireAuth, (req: AuthenticatedRequest, res) => {
+    const patientId = String(req.params.patientId);
+    const scope = checkPatientScope(req, patientId, 'selfOnly');
+    if (!scope.ok) {
+      res.status(scope.status).json({ error: scope.error });
+      return;
+    }
+
+    const now = new Date();
+    const meds = store.data.medications.filter((m) => m.userId === patientId);
+    const logs = store.data.doseLogs.filter((l) => l.userId === patientId);
+    const evaluations = evaluateMedicationSchedule(meds, logs, now);
+    const predictions = predictAdherenceAndOptimalTimes(meds, logs);
+    const consent = store.getConsent(patientId);
+    const patient = store.getUserById(patientId);
+
+    const createdNotifications: typeof store.data.notifications = [];
+    let caregiverNotified = false;
+
+    const missed = evaluations.filter((e) => e.status === 'Missed');
+    const dueSoon = evaluations.filter((e) => e.status === 'Due Soon');
+    const highRiskWindows = predictions.filter((p) => p.riskLevel === 'High');
+
+    for (const m of missed.slice(0, 3)) {
+      const notif = {
+        id: `notif-${crypto.randomUUID().slice(0, 8)}`,
+        userId: patientId,
+        category: 'Medication' as const,
+        title: `Missed tablet alert: ${m.medication.name} (${m.scheduledTime})`,
+        message: `${m.medication.appearance} · ${m.medication.mealTiming}. Never double your dose without checking your doctor.`,
+        createdAt: now.toISOString(),
+        read: false,
+        deliveryState: 'Delivered' as const,
+      };
+      store.data.notifications.unshift(notif);
+      createdNotifications.push(notif);
+
+      if (m.medication.notifyCaregiverOnMiss && consent.shareAlertsWithCaregiver) {
+        const linkedCaregivers = store.data.users.filter(
+          (u) => u.role === 'caregiver' && u.linkedPatientIds.includes(patientId)
+        );
+        for (const cg of linkedCaregivers) {
+          caregiverNotified = true;
+          store.data.notifications.unshift({
+            id: `notif-${crypto.randomUUID().slice(0, 8)}`,
+            userId: cg.id,
+            category: 'Medication',
+            title: `SeniorCare missed-tablet notice: ${patient?.name || 'Patient'}`,
+            message: `${m.medication.name} (${m.scheduledTime}) was not marked taken (+${m.minutesDelta} min past schedule).`,
+            createdAt: now.toISOString(),
+            read: false,
+            deliveryState: 'Delivered',
+          });
+        }
+      }
+    }
+
+    for (const d of dueSoon.slice(0, 2)) {
+      const notif = {
+        id: `notif-${crypto.randomUUID().slice(0, 8)}`,
+        userId: patientId,
+        category: 'Medication' as const,
+        title: `Time for tablet soon: ${d.medication.name} (${d.scheduledTime})`,
+        message: `${d.medication.dosage} — ${d.medication.appearance} (${d.medication.mealTiming}).`,
+        createdAt: now.toISOString(),
+        read: false,
+        deliveryState: 'Delivered' as const,
+      };
+      store.data.notifications.unshift(notif);
+      createdNotifications.push(notif);
+    }
+
+    for (const hw of highRiskWindows) {
+      const notif = {
+        id: `notif-${crypto.randomUUID().slice(0, 8)}`,
+        userId: patientId,
+        category: 'Medication' as const,
+        title: `Early timing prediction: ${hw.windowLabel}`,
+        message: hw.insight,
+        createdAt: now.toISOString(),
+        read: false,
+        deliveryState: 'Delivered' as const,
+      };
+      store.data.notifications.unshift(notif);
+      createdNotifications.push(notif);
+    }
+
+    store.save();
+    store.logAudit(
+      req.authUser!.id,
+      req.authUser!.role,
+      'MEDICATION_REMINDER_CHECK',
+      `missed=${missed.length}, dueSoon=${dueSoon.length}, highRisk=${highRiskWindows.length}`,
+      'Allowed'
+    );
+
+    res.json({
+      checkedAt: now.toISOString(),
+      missedCount: missed.length,
+      dueSoonCount: dueSoon.length,
+      highRiskWindows,
+      createdNotifications,
+      caregiverNotified,
+    });
+  });
+
+  app.post('/api/medications/:patientId/ai-guide', requireAuth, async (req: AuthenticatedRequest, res) => {
+    try {
+      const patientId = String(req.params.patientId);
+      const viewer = req.authUser!;
+      const alertsScope = checkPatientScope(req, patientId, 'alerts');
+      const vitalsScope = checkPatientScope(req, patientId, 'vitals');
+      if (viewer.id !== patientId && !alertsScope.ok && !vitalsScope.ok) {
+        res.status(403).json({ error: 'Not authorized to query this patient tablet schedule.' });
+        return;
+      }
+
+      const { query, preferredLanguage } = req.body ?? {};
+      if (typeof query !== 'string' || !query.trim()) {
+        res.status(400).json({ error: 'Please ask a question about your tablet or timing.' });
+        return;
+      }
+
+      const meds = store.data.medications.filter((m) => m.userId === patientId);
+      const logs = store.data.doseLogs.filter((l) => l.userId === patientId);
+      const evaluations = evaluateMedicationSchedule(meds, logs, new Date());
+      const predictions = predictAdherenceAndOptimalTimes(meds, logs);
+      const patient = store.getUserById(patientId);
+
+      const result = await generateMedicationGuidance({
+        query,
+        preferredLanguage: preferredLanguage || 'auto',
+        userName: patient?.name || viewer.name,
+        medications: meds,
+        evaluations,
+        predictions,
+      });
+
+      res.json(result);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Tablet AI guide error';
+      if (msg === 'GEMINI_API_KEY_MISSING') {
+        res.status(503).json({
+          error: 'GEMINI_API_KEY is not configured on the server. Configure it in Settings > Secrets.',
+        });
+        return;
+      }
+      res.status(502).json({ error: `Tablet guidance service error: ${msg}` });
+    }
+  });
+
   // --- Notifications & Privacy / Consent / Audit ---
   app.post('/api/notifications/:id/read', requireAuth, (req: AuthenticatedRequest, res) => {
     const notif = store.data.notifications.find((n) => n.id === req.params.id);
@@ -862,6 +1197,9 @@ async function startServer() {
       if (consent.allowAiHealthContext) {
         const latestVital = store.data.vitals.find((v) => v.userId === targetPatientId);
         const latestAlert = store.data.alerts.find((a) => a.userId === targetPatientId && a.status !== 'Resolved');
+        const meds = store.data.medications.filter((m) => m.userId === targetPatientId);
+        const logs = store.data.doseLogs.filter((l) => l.userId === targetPatientId);
+        const medEvals = evaluateMedicationSchedule(meds, logs, new Date());
         const parts: string[] = [`User Name: ${user.name}`];
         if (latestVital) {
           parts.push(
@@ -870,6 +1208,12 @@ async function startServer() {
         }
         if (latestAlert) {
           parts.push(`Active alert: ${latestAlert.severity} (${latestAlert.triggerMetric}).`);
+        }
+        if (meds.length > 0) {
+          const medSummary = medEvals
+            .map((e) => `${e.medication.name} ${e.scheduledTime} (${e.status}, ${e.medication.appearance}, ${e.medication.mealTiming})`)
+            .join('; ');
+          parts.push(`Saved tablets: ${medSummary}.`);
         }
         authorizedSummary = parts.join(' ');
       }

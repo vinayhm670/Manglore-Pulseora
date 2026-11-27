@@ -11,6 +11,7 @@ import {
   LogOut,
   Menu,
   MessageSquareHeart,
+  Pill,
   ShieldAlert,
   ShieldCheck,
   Users,
@@ -28,6 +29,7 @@ import { ShaktiSafetyView } from './components/ShaktiSafetyView.tsx';
 import { RoutineSafetyView } from './components/RoutineSafetyView.tsx';
 import { CaregiverDoctorView } from './components/CaregiverDoctorView.tsx';
 import { NotificationsPrivacyView } from './components/NotificationsPrivacyView.tsx';
+import { MedicationView } from './components/MedicationView.tsx';
 import { PulseoraCompanion } from './components/PulseoraCompanion.tsx';
 import { useOfflineQueue, useOnlineStatus, usePWAInstall } from './hooks/usePWA.ts';
 import type {
@@ -37,6 +39,10 @@ import type {
   CycleEstimation,
   HealthAlert,
   HelpPoint,
+  MedicationDoseLog,
+  MedicationItem,
+  MedicationSlotEvaluation,
+  MedicationTimeWindowPrediction,
   MenstrualCycleEntry,
   MentalWellnessEntry,
   PersonalBaseline,
@@ -54,6 +60,7 @@ import type {
 type ModuleTab =
   | 'overview'
   | 'physical'
+  | 'medications'
   | 'warnings'
   | 'wellness'
   | 'womencare'
@@ -81,12 +88,17 @@ interface DashboardPayload {
   safeSpaceReports: SafeSpaceReport[];
   routineConfig: RoutineSafetyConfig | null;
   routineEvents: RoutineSafetyEvent[];
+  medications: MedicationItem[];
+  doseLogs: MedicationDoseLog[];
+  medicationEvaluations: MedicationSlotEvaluation[];
+  medicationPredictions: MedicationTimeWindowPrediction[];
   notifications: AppNotification[];
 }
 
 const NAV_ITEMS: { id: Exclude<ModuleTab, 'companion'>; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'physical', label: 'Physical Health', icon: Activity },
+  { id: 'medications', label: 'Tablets & Meds', icon: Pill },
   { id: 'warnings', label: 'Early Warnings', icon: AlertTriangle },
   { id: 'wellness', label: 'Mental Wellness', icon: Brain },
   { id: 'womencare', label: 'WomenCare', icon: CalendarHeart },
@@ -237,6 +249,13 @@ const PulseoraWorkspace: React.FC = () => {
             className={`whitespace-nowrap shrink-0 hover:text-[#721B2E] transition-colors ${activeTab === 'physical' ? 'text-[#721B2E] font-semibold' : ''}`}
           >
             Vitals
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('medications')}
+            className={`whitespace-nowrap shrink-0 hover:text-[#721B2E] transition-colors ${activeTab === 'medications' ? 'text-[#721B2E] font-semibold' : ''}`}
+          >
+            Tablets
           </button>
           <button
             type="button"
@@ -448,6 +467,8 @@ const PulseoraWorkspace: React.FC = () => {
                   wellness={data.wellness}
                   cycleEstimation={data.cycleEstimation}
                   womenCareVisible={data.womenCareVisible}
+                  medicationEvaluations={data.medicationEvaluations}
+                  medicationPredictions={data.medicationPredictions}
                   onNavigate={(tab) => setActiveTab(tab as ModuleTab)}
                   onQuickWater={canEdit ? () => void handleQuickWater() : undefined}
                 />
@@ -461,6 +482,50 @@ const PulseoraWorkspace: React.FC = () => {
                   isOnline={isOnline}
                   canEdit={canEdit}
                   onLogVital={handleLogVital}
+                />
+              )}
+
+              {activeTab === 'medications' && (
+                <MedicationView
+                  patientId={activePatientId}
+                  patientName={data.patient.name}
+                  canEdit={canEdit}
+                  soundEnabled={soundEnabled}
+                  medications={data.medications}
+                  evaluations={data.medicationEvaluations}
+                  predictions={data.medicationPredictions}
+                  onLogDose={async (payload) => {
+                    await apiFetch(`/api/medications/${activePatientId}/log-dose`, {
+                      method: 'POST',
+                      body: JSON.stringify(payload),
+                    });
+                    await loadWorkspace();
+                  }}
+                  onAddMedication={async (payload) => {
+                    await apiFetch(`/api/medications/${activePatientId}`, {
+                      method: 'POST',
+                      body: JSON.stringify(payload),
+                    });
+                    await loadWorkspace();
+                  }}
+                  onDeleteMedication={async (medId) => {
+                    await apiFetch(`/api/medications/${activePatientId}/${medId}`, {
+                      method: 'DELETE',
+                    });
+                    await loadWorkspace();
+                  }}
+                  onCheckReminders={async () => {
+                    const res = await apiFetch<{
+                      missedCount: number;
+                      dueSoonCount: number;
+                      caregiverNotified: boolean;
+                      createdNotifications: { id: string; title: string; message: string }[];
+                    }>(`/api/medications/${activePatientId}/check-reminders`, {
+                      method: 'POST',
+                    });
+                    await loadWorkspace();
+                    return res;
+                  }}
                 />
               )}
 
@@ -609,6 +674,8 @@ const PulseoraWorkspace: React.FC = () => {
                   alerts={data.alerts}
                   sosIncidents={data.sosIncidents}
                   womenCareVisible={data.womenCareVisible}
+                  medicationEvaluations={data.medicationEvaluations}
+                  medicationPredictions={data.medicationPredictions}
                   onAcknowledgeAlert={async (alertId, status, doctorNotes) => {
                     await apiFetch(`/api/alerts/${alertId}/acknowledge`, {
                       method: 'POST',

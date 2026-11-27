@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Lock, Stethoscope, Users } from 'lucide-react';
+import { CheckCircle2, Lock, Pill, Stethoscope, Users } from 'lucide-react';
 import { VitalsTrendChart } from './VitalsTrendChart.tsx';
 import type {
   ConsentSettings,
   HealthAlert,
+  MedicationSlotEvaluation,
+  MedicationTimeWindowPrediction,
   PersonalBaseline,
   SosIncident,
   UserProfile,
@@ -22,6 +24,8 @@ interface CaregiverDoctorViewProps {
   alerts: HealthAlert[];
   sosIncidents: SosIncident[];
   womenCareVisible: boolean;
+  medicationEvaluations?: MedicationSlotEvaluation[];
+  medicationPredictions?: MedicationTimeWindowPrediction[];
   onAcknowledgeAlert: (alertId: string, status: 'Acknowledged' | 'Resolved', notes?: string) => Promise<void>;
   onAcknowledgeSos: (sosId: string, status: 'Acknowledged' | 'Resolved') => Promise<void>;
 }
@@ -38,6 +42,8 @@ export const CaregiverDoctorView: React.FC<CaregiverDoctorViewProps> = ({
   alerts,
   sosIncidents,
   womenCareVisible,
+  medicationEvaluations = [],
+  medicationPredictions = [],
   onAcknowledgeAlert,
   onAcknowledgeSos,
 }) => {
@@ -166,6 +172,48 @@ export const CaregiverDoctorView: React.FC<CaregiverDoctorViewProps> = ({
           )}
         </section>
       </div>
+
+      <section className="bg-white border border-[#E6DDD0] rounded-xl p-5 space-y-3">
+        <div className="flex items-center gap-2">
+          <Pill className="w-4 h-4 text-[#721B2E]" />
+          <h2 className="text-sm font-semibold text-[#1F1A1C]">SeniorCare Tablet Adherence & Missed Doses</h2>
+        </div>
+        {medicationEvaluations.length === 0 ? (
+          <p className="text-xs text-[#6B5E62]">No medication schedule shared or available under current consent settings.</p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            {medicationEvaluations.map((slot) => (
+              <div
+                key={`${slot.medication.id}-${slot.scheduledTime}`}
+                className={`p-3 rounded-lg border ${
+                  slot.status === 'Missed'
+                    ? 'bg-[#FEF2F2] border-[#FECACA]'
+                    : slot.status === 'Taken'
+                      ? 'bg-[#ECFDF5]/60 border-[#BBF7D0]'
+                      : 'bg-[#FAF7F2] border-[#EFE7DA]'
+                }`}
+              >
+                <div className="flex justify-between font-semibold">
+                  <span>{slot.medication.name} ({slot.scheduledTime})</span>
+                  <span>{slot.status}</span>
+                </div>
+                <p className="text-[#574B4F] mt-1">
+                  {slot.medication.appearance} · {slot.medication.mealTiming}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+        {medicationPredictions.some((p) => p.riskLevel === 'High') && (
+          <p className="text-xs text-[#991B1B] font-medium">
+            Adherence Prediction:{' '}
+            {medicationPredictions
+              .filter((p) => p.riskLevel === 'High')
+              .map((p) => p.insight)
+              .join(' ')}
+          </p>
+        )}
+      </section>
     </div>
   );
 };

@@ -637,6 +637,226 @@
   ],
   "notifications": [
     {
+      "id": "notif-e8c851b1",
+      "userId": "user-ananya",
+      "category": "Medication",
+      "title": "Tablet taken: Thyronorm 50 mcg",
+      "message": "Confirmed 1 tablet (50 mcg) (07:00 · Before food).",
+      "createdAt": "2026-11-27T20:07:57.630Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-abab4c26",
+      "userId": "user-ananya",
+      "category": "Medication",
+      "title": "Early timing prediction: Evening (17:00–20:59)",
+      "message": "Frequent missed or delayed doses in Evening (50% adherence). Early reminder shifted 25 min earlier (19:05) with caregiver alert enabled.",
+      "createdAt": "2026-11-27T20:07:48.897Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-d8b6b56c",
+      "userId": "user-meera",
+      "category": "Medication",
+      "title": "SeniorCare missed-tablet notice: Ananya Rao",
+      "message": "Metformin SR 500 mg (19:30) was not marked taken (+37 min past schedule).",
+      "createdAt": "2026-11-27T20:07:48.897Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-7a88df41",
+      "userId": "user-ananya",
+      "category": "Medication",
+      "title": "Missed tablet alert: Metformin SR 500 mg (19:30)",
+      "message": "Medium white oval tablet · After food. Never double your dose without checking your doctor.",
+      "createdAt": "2026-11-27T20:07:48.897Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-67d39438",
+      "userId": "user-meera",
+      "category": "Medication",
+      "title": "SeniorCare missed-tablet notice: Ananya Rao",
+      "message": "Amlodipine 5 mg (08:30) was not marked taken (+697 min past schedule).",
+      "createdAt": "2026-11-27T20:07:48.897Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-1a659d22",
+      "userId": "user-ananya",
+      "category": "Medication",
+      "title": "Missed tablet alert: Amlodipine 5 mg (08:30)",
+      "message": "Small white octagonal tablet · After food. Never double your dose without checking your doctor.",
+      "createdAt": "2026-11-27T20:07:48.897Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-27e22321",
+      "userId": "user-meera",
+      "category": "Medication",
+      "title": "SeniorCare missed-tablet notice: Ananya Rao",
+      "message": "Thyronorm 50 mcg (07:00) was not marked taken (+787 min past schedule).",
+      "createdAt": "2026-11-27T20:07:48.897Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-13c7909e",
+      "userId": "user-ananya",
+      "category": "Medication",
+      "title": "Missed tablet alert: Thyronorm 50 mcg (07:00)",
+      "message": "Tiny pale peach round tablet · Before food. Never double your dose without checking your doctor.",
+      "createdAt": "2026-11-27T20:07:48.897Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-a28afb39",
+      "userId": "user-ananya",
+      "category": "Medication",
+      "title": "Early timing prediction: Evening (17:00–20:59)",
+      "message": "Frequent missed or delayed doses in Evening (50% adherence). Early reminder shifted 25 min earlier (19:05) with caregiver alert enabled.",
+      "createdAt": "2026-11-27T20:06:19.887Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-b1f00ac5",
+      "userId": "user-meera",
+      "category": "Medication",
+      "title": "SeniorCare missed-tablet notice: Ananya Rao",
+      "message": "Metformin SR 500 mg (19:30) was not marked taken (+36 min past schedule).",
+      "createdAt": "2026-11-27T20:06:19.887Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-e5fd6a75",
+      "userId": "user-ananya",
+      "category": "Medication",
+      "title": "Missed tablet alert: Metformin SR 500 mg (19:30)",
+      "message": "Medium white oval tablet · After food. Never double your dose without checking your doctor.",
+      "createdAt": "2026-11-27T20:06:19.887Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-5a97560a",
+      "userId": "user-meera",
+      "category": "Medication",
+      "title": "SeniorCare missed-tablet notice: Ananya Rao",
+      "message": "Amlodipine 5 mg (08:30) was not marked taken (+696 min past schedule).",
+      "createdAt": "2026-11-27T20:06:19.887Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-b2f9d33a",
+      "userId": "user-ananya",
+      "category": "Medication",
+      "title": "Missed tablet alert: Amlodipine 5 mg (08:30)",
+      "message": "Small white octagonal tablet · After food. Never double your dose without checking your doctor.",
+      "createdAt": "2026-11-27T20:06:19.887Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-b736cb42",
+      "userId": "user-meera",
+      "category": "Medication",
+      "title": "SeniorCare missed-tablet notice: Ananya Rao",
+      "message": "Thyronorm 50 mcg (07:00) was not marked taken (+786 min past schedule).",
+      "createdAt": "2026-11-27T20:06:19.887Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-c6347194",
+      "userId": "user-ananya",
+      "category": "Medication",
+      "title": "Missed tablet alert: Thyronorm 50 mcg (07:00)",
+      "message": "Tiny pale peach round tablet · Before food. Never double your dose without checking your doctor.",
+      "createdAt": "2026-11-27T20:06:19.887Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-6d1b6fce",
+      "userId": "user-ananya",
+      "category": "Medication",
+      "title": "Early timing prediction: Evening (17:00–20:59)",
+      "message": "Frequent missed or delayed doses in Evening (50% adherence). Early reminder shifted 25 min earlier (19:05) with caregiver alert enabled.",
+      "createdAt": "2026-11-27T20:04:55.641Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-8bd701c2",
+      "userId": "user-meera",
+      "category": "Medication",
+      "title": "SeniorCare missed-tablet notice: Ananya Rao",
+      "message": "Metformin SR 500 mg (19:30) was not marked taken (+34 min past schedule).",
+      "createdAt": "2026-11-27T20:04:55.641Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-15ff0934",
+      "userId": "user-ananya",
+      "category": "Medication",
+      "title": "Missed tablet alert: Metformin SR 500 mg (19:30)",
+      "message": "Medium white oval tablet · After food. Never double your dose without checking your doctor.",
+      "createdAt": "2026-11-27T20:04:55.641Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-3886d0a4",
+      "userId": "user-meera",
+      "category": "Medication",
+      "title": "SeniorCare missed-tablet notice: Ananya Rao",
+      "message": "Amlodipine 5 mg (08:30) was not marked taken (+694 min past schedule).",
+      "createdAt": "2026-11-27T20:04:55.641Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-7450c5c0",
+      "userId": "user-ananya",
+      "category": "Medication",
+      "title": "Missed tablet alert: Amlodipine 5 mg (08:30)",
+      "message": "Small white octagonal tablet · After food. Never double your dose without checking your doctor.",
+      "createdAt": "2026-11-27T20:04:55.641Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-f81dd6ba",
+      "userId": "user-meera",
+      "category": "Medication",
+      "title": "SeniorCare missed-tablet notice: Ananya Rao",
+      "message": "Thyronorm 50 mcg (07:00) was not marked taken (+784 min past schedule).",
+      "createdAt": "2026-11-27T20:04:55.641Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-d07a2d14",
+      "userId": "user-ananya",
+      "category": "Medication",
+      "title": "Missed tablet alert: Thyronorm 50 mcg (07:00)",
+      "message": "Tiny pale peach round tablet · Before food. Never double your dose without checking your doctor.",
+      "createdAt": "2026-11-27T20:04:55.641Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
       "id": "notif-1802b19b",
       "userId": "user-ananya",
       "category": "Routine Safety",
@@ -688,6 +908,87 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "aud-7bb02c39",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "MEDICATION_TAKEN",
+      "resource": "Thyronorm 50 mcg@07:00",
+      "timestamp": "2026-11-27T20:07:57.631Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-3b089173",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "MEDICATION_REMINDER_CHECK",
+      "resource": "missed=3, dueSoon=0, highRisk=1",
+      "timestamp": "2026-11-27T20:07:48.898Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-c02fc122",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "AUTH_DEMO_LOGIN",
+      "resource": "ananya@pulseora.in",
+      "timestamp": "2026-11-27T20:07:45.264Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-bd9fde6a",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "AUTH_DEMO_LOGIN",
+      "resource": "ananya@pulseora.in",
+      "timestamp": "2026-11-27T20:07:36.144Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-e6d1bb1e",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "MEDICATION_REMINDER_CHECK",
+      "resource": "missed=3, dueSoon=0, highRisk=1",
+      "timestamp": "2026-11-27T20:06:19.888Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-ea82f9b8",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "AUTH_DEMO_LOGIN",
+      "resource": "ananya@pulseora.in",
+      "timestamp": "2026-11-27T20:06:16.203Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-f1c0e316",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "AUTH_DEMO_LOGIN",
+      "resource": "ananya@pulseora.in",
+      "timestamp": "2026-11-27T20:06:08.537Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-6a39bb27",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "MEDICATION_REMINDER_CHECK",
+      "resource": "missed=3, dueSoon=0, highRisk=1",
+      "timestamp": "2026-11-27T20:04:55.642Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-0ebd9b0a",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "AUTH_DEMO_LOGIN",
+      "resource": "ananya@pulseora.in",
+      "timestamp": "2026-11-27T20:04:51.035Z",
+      "outcome": "Allowed"
+    },
     {
       "id": "aud-713bd62d",
       "actorId": "user-ananya",
@@ -813,6 +1114,216 @@
       "resource": "alert-seed-1",
       "timestamp": "2026-11-26T21:15:00.000Z",
       "outcome": "Allowed"
+    }
+  ],
+  "medications": [
+    {
+      "id": "med-thyroid-am",
+      "userId": "user-ananya",
+      "name": "Thyronorm 50 mcg",
+      "dosage": "1 tablet (50 mcg)",
+      "appearance": "Tiny pale peach round tablet",
+      "purposePlain": "Morning thyroid balance tablet (empty stomach)",
+      "mealTiming": "Before food",
+      "scheduledTimes": [
+        "07:00"
+      ],
+      "graceMinutes": 45,
+      "criticalMedication": true,
+      "notifyCaregiverOnMiss": true,
+      "prescribedBy": "Dr. Kavitha Nair",
+      "isSampleData": true
+    },
+    {
+      "id": "med-bp-am",
+      "userId": "user-ananya",
+      "name": "Amlodipine 5 mg",
+      "dosage": "1 tablet (5 mg)",
+      "appearance": "Small white octagonal tablet",
+      "purposePlain": "Daily blood pressure support tablet",
+      "mealTiming": "After food",
+      "scheduledTimes": [
+        "08:30"
+      ],
+      "graceMinutes": 45,
+      "criticalMedication": true,
+      "notifyCaregiverOnMiss": true,
+      "prescribedBy": "Dr. Kavitha Nair",
+      "isSampleData": true
+    },
+    {
+      "id": "med-sugar-eve",
+      "userId": "user-ananya",
+      "name": "Metformin SR 500 mg",
+      "dosage": "1 tablet (500 mg)",
+      "appearance": "Medium white oval tablet",
+      "purposePlain": "Evening blood sugar control after dinner/tea",
+      "mealTiming": "After food",
+      "scheduledTimes": [
+        "19:30"
+      ],
+      "graceMinutes": 30,
+      "criticalMedication": true,
+      "notifyCaregiverOnMiss": true,
+      "prescribedBy": "Dr. Kavitha Nair",
+      "isSampleData": true
+    },
+    {
+      "id": "med-calcium-night",
+      "userId": "user-ananya",
+      "name": "Shelcal 500 + Vit D3",
+      "dosage": "1 tablet (500 mg)",
+      "appearance": "Large cream-white capsule-shaped tablet",
+      "purposePlain": "Bone strength & vitamin D night supplement",
+      "mealTiming": "Bedtime",
+      "scheduledTimes": [
+        "21:30"
+      ],
+      "graceMinutes": 45,
+      "criticalMedication": false,
+      "notifyCaregiverOnMiss": false,
+      "prescribedBy": "Dr. Kavitha Nair",
+      "isSampleData": true
+    }
+  ],
+  "doseLogs": [
+    {
+      "id": "dl-08939214",
+      "userId": "user-ananya",
+      "medicationId": "med-thyroid-am",
+      "date": "2026-11-27",
+      "scheduledTime": "07:00",
+      "status": "Taken",
+      "loggedAt": "2026-11-27T20:07:57.630Z",
+      "delayMinutes": 787
+    },
+    {
+      "id": "dl-1",
+      "userId": "user-ananya",
+      "medicationId": "med-thyroid-am",
+      "date": "2026-11-23",
+      "scheduledTime": "07:00",
+      "status": "Taken",
+      "loggedAt": "2026-11-23T07:05:00.000Z",
+      "delayMinutes": 5
+    },
+    {
+      "id": "dl-2",
+      "userId": "user-ananya",
+      "medicationId": "med-thyroid-am",
+      "date": "2026-11-24",
+      "scheduledTime": "07:00",
+      "status": "Taken",
+      "loggedAt": "2026-11-24T07:10:00.000Z",
+      "delayMinutes": 10
+    },
+    {
+      "id": "dl-3",
+      "userId": "user-ananya",
+      "medicationId": "med-thyroid-am",
+      "date": "2026-11-25",
+      "scheduledTime": "07:00",
+      "status": "Taken",
+      "loggedAt": "2026-11-25T07:04:00.000Z",
+      "delayMinutes": 4
+    },
+    {
+      "id": "dl-4",
+      "userId": "user-ananya",
+      "medicationId": "med-thyroid-am",
+      "date": "2026-11-26",
+      "scheduledTime": "07:00",
+      "status": "Taken",
+      "loggedAt": "2026-11-26T07:08:00.000Z",
+      "delayMinutes": 8
+    },
+    {
+      "id": "dl-5",
+      "userId": "user-ananya",
+      "medicationId": "med-bp-am",
+      "date": "2026-11-24",
+      "scheduledTime": "08:30",
+      "status": "Taken",
+      "loggedAt": "2026-11-24T08:35:00.000Z",
+      "delayMinutes": 5
+    },
+    {
+      "id": "dl-6",
+      "userId": "user-ananya",
+      "medicationId": "med-bp-am",
+      "date": "2026-11-25",
+      "scheduledTime": "08:30",
+      "status": "Taken",
+      "loggedAt": "2026-11-25T08:40:00.000Z",
+      "delayMinutes": 10
+    },
+    {
+      "id": "dl-7",
+      "userId": "user-ananya",
+      "medicationId": "med-bp-am",
+      "date": "2026-11-26",
+      "scheduledTime": "08:30",
+      "status": "Taken",
+      "loggedAt": "2026-11-26T08:36:00.000Z",
+      "delayMinutes": 6
+    },
+    {
+      "id": "dl-8",
+      "userId": "user-ananya",
+      "medicationId": "med-sugar-eve",
+      "date": "2026-11-23",
+      "scheduledTime": "19:30",
+      "status": "Missed",
+      "loggedAt": "2026-11-23T21:00:00.000Z"
+    },
+    {
+      "id": "dl-9",
+      "userId": "user-ananya",
+      "medicationId": "med-sugar-eve",
+      "date": "2026-11-24",
+      "scheduledTime": "19:30",
+      "status": "Taken",
+      "loggedAt": "2026-11-24T20:12:00.000Z",
+      "delayMinutes": 42
+    },
+    {
+      "id": "dl-10",
+      "userId": "user-ananya",
+      "medicationId": "med-sugar-eve",
+      "date": "2026-11-25",
+      "scheduledTime": "19:30",
+      "status": "Missed",
+      "loggedAt": "2026-11-25T21:15:00.000Z"
+    },
+    {
+      "id": "dl-11",
+      "userId": "user-ananya",
+      "medicationId": "med-sugar-eve",
+      "date": "2026-11-26",
+      "scheduledTime": "19:30",
+      "status": "Taken",
+      "loggedAt": "2026-11-26T20:05:00.000Z",
+      "delayMinutes": 35
+    },
+    {
+      "id": "dl-12",
+      "userId": "user-ananya",
+      "medicationId": "med-calcium-night",
+      "date": "2026-11-25",
+      "scheduledTime": "21:30",
+      "status": "Taken",
+      "loggedAt": "2026-11-25T21:58:00.000Z",
+      "delayMinutes": 28
+    },
+    {
+      "id": "dl-13",
+      "userId": "user-ananya",
+      "medicationId": "med-calcium-night",
+      "date": "2026-11-26",
+      "scheduledTime": "21:30",
+      "status": "Taken",
+      "loggedAt": "2026-11-26T21:55:00.000Z",
+      "delayMinutes": 25
     }
   ]
 }

@@ -8,6 +8,8 @@ import type {
   ConsentSettings,
   HealthAlert,
   HelpPoint,
+  MedicationDoseLog,
+  MedicationItem,
   MenstrualCycleEntry,
   MentalWellnessEntry,
   RoutineSafetyConfig,
@@ -40,12 +42,108 @@ export interface PulseoraDatabase {
   safeSpaceReports: SafeSpaceReport[];
   routineConfigs: RoutineSafetyConfig[];
   routineEvents: RoutineSafetyEvent[];
+  medications: MedicationItem[];
+  doseLogs: MedicationDoseLog[];
   notifications: AppNotification[];
   auditLogs: AuditLogEntry[];
 }
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'pulseora-db.json');
+
+function createSeedMedications(now = Date.now()): {
+  medications: MedicationItem[];
+  doseLogs: MedicationDoseLog[];
+} {
+  const dateDaysAgo = (days: number) => new Date(now - days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const isoDaysAgo = (days: number, hour = 9, minute = 15) => {
+    const d = new Date(now - days * 24 * 60 * 60 * 1000);
+    d.setHours(hour, minute, 0, 0);
+    return d.toISOString();
+  };
+
+  const medications: MedicationItem[] = [
+    {
+      id: 'med-thyroid-am',
+      userId: 'user-ananya',
+      name: 'Thyronorm 50 mcg',
+      dosage: '1 tablet (50 mcg)',
+      appearance: 'Tiny pale peach round tablet',
+      purposePlain: 'Morning thyroid balance tablet (empty stomach)',
+      mealTiming: 'Before food',
+      scheduledTimes: ['07:00'],
+      graceMinutes: 45,
+      criticalMedication: true,
+      notifyCaregiverOnMiss: true,
+      prescribedBy: 'Dr. Kavitha Nair',
+      isSampleData: true,
+    },
+    {
+      id: 'med-bp-am',
+      userId: 'user-ananya',
+      name: 'Amlodipine 5 mg',
+      dosage: '1 tablet (5 mg)',
+      appearance: 'Small white octagonal tablet',
+      purposePlain: 'Daily blood pressure support tablet',
+      mealTiming: 'After food',
+      scheduledTimes: ['08:30'],
+      graceMinutes: 45,
+      criticalMedication: true,
+      notifyCaregiverOnMiss: true,
+      prescribedBy: 'Dr. Kavitha Nair',
+      isSampleData: true,
+    },
+    {
+      id: 'med-sugar-eve',
+      userId: 'user-ananya',
+      name: 'Metformin SR 500 mg',
+      dosage: '1 tablet (500 mg)',
+      appearance: 'Medium white oval tablet',
+      purposePlain: 'Evening blood sugar control after dinner/tea',
+      mealTiming: 'After food',
+      scheduledTimes: ['19:30'],
+      graceMinutes: 30,
+      criticalMedication: true,
+      notifyCaregiverOnMiss: true,
+      prescribedBy: 'Dr. Kavitha Nair',
+      isSampleData: true,
+    },
+    {
+      id: 'med-calcium-night',
+      userId: 'user-ananya',
+      name: 'Shelcal 500 + Vit D3',
+      dosage: '1 tablet (500 mg)',
+      appearance: 'Large cream-white capsule-shaped tablet',
+      purposePlain: 'Bone strength & vitamin D night supplement',
+      mealTiming: 'Bedtime',
+      scheduledTimes: ['21:30'],
+      graceMinutes: 45,
+      criticalMedication: false,
+      notifyCaregiverOnMiss: false,
+      prescribedBy: 'Dr. Kavitha Nair',
+      isSampleData: true,
+    },
+  ];
+
+  // 5-day adherence history: consistent in morning, frequent delays/misses in evening
+  const doseLogs: MedicationDoseLog[] = [
+    { id: 'dl-1', userId: 'user-ananya', medicationId: 'med-thyroid-am', date: dateDaysAgo(4), scheduledTime: '07:00', status: 'Taken', loggedAt: isoDaysAgo(4, 7, 5), delayMinutes: 5 },
+    { id: 'dl-2', userId: 'user-ananya', medicationId: 'med-thyroid-am', date: dateDaysAgo(3), scheduledTime: '07:00', status: 'Taken', loggedAt: isoDaysAgo(3, 7, 10), delayMinutes: 10 },
+    { id: 'dl-3', userId: 'user-ananya', medicationId: 'med-thyroid-am', date: dateDaysAgo(2), scheduledTime: '07:00', status: 'Taken', loggedAt: isoDaysAgo(2, 7, 4), delayMinutes: 4 },
+    { id: 'dl-4', userId: 'user-ananya', medicationId: 'med-thyroid-am', date: dateDaysAgo(1), scheduledTime: '07:00', status: 'Taken', loggedAt: isoDaysAgo(1, 7, 8), delayMinutes: 8 },
+    { id: 'dl-5', userId: 'user-ananya', medicationId: 'med-bp-am', date: dateDaysAgo(3), scheduledTime: '08:30', status: 'Taken', loggedAt: isoDaysAgo(3, 8, 35), delayMinutes: 5 },
+    { id: 'dl-6', userId: 'user-ananya', medicationId: 'med-bp-am', date: dateDaysAgo(2), scheduledTime: '08:30', status: 'Taken', loggedAt: isoDaysAgo(2, 8, 40), delayMinutes: 10 },
+    { id: 'dl-7', userId: 'user-ananya', medicationId: 'med-bp-am', date: dateDaysAgo(1), scheduledTime: '08:30', status: 'Taken', loggedAt: isoDaysAgo(1, 8, 36), delayMinutes: 6 },
+    { id: 'dl-8', userId: 'user-ananya', medicationId: 'med-sugar-eve', date: dateDaysAgo(4), scheduledTime: '19:30', status: 'Missed', loggedAt: isoDaysAgo(4, 21, 0) },
+    { id: 'dl-9', userId: 'user-ananya', medicationId: 'med-sugar-eve', date: dateDaysAgo(3), scheduledTime: '19:30', status: 'Taken', loggedAt: isoDaysAgo(3, 20, 12), delayMinutes: 42 },
+    { id: 'dl-10', userId: 'user-ananya', medicationId: 'med-sugar-eve', date: dateDaysAgo(2), scheduledTime: '19:30', status: 'Missed', loggedAt: isoDaysAgo(2, 21, 15) },
+    { id: 'dl-11', userId: 'user-ananya', medicationId: 'med-sugar-eve', date: dateDaysAgo(1), scheduledTime: '19:30', status: 'Taken', loggedAt: isoDaysAgo(1, 20, 5), delayMinutes: 35 },
+    { id: 'dl-12', userId: 'user-ananya', medicationId: 'med-calcium-night', date: dateDaysAgo(2), scheduledTime: '21:30', status: 'Taken', loggedAt: isoDaysAgo(2, 21, 58), delayMinutes: 28 },
+    { id: 'dl-13', userId: 'user-ananya', medicationId: 'med-calcium-night', date: dateDaysAgo(1), scheduledTime: '21:30', status: 'Taken', loggedAt: isoDaysAgo(1, 21, 55), delayMinutes: 25 },
+  ];
+
+  return { medications, doseLogs };
+}
 
 function createSeedDatabase(): PulseoraDatabase {
   const now = Date.now();
@@ -423,6 +521,8 @@ function createSeedDatabase(): PulseoraDatabase {
     },
   ];
 
+  const medSeed = createSeedMedications(now);
+
   return {
     users,
     consents,
@@ -438,6 +538,8 @@ function createSeedDatabase(): PulseoraDatabase {
     safeSpaceReports,
     routineConfigs,
     routineEvents: [],
+    medications: medSeed.medications,
+    doseLogs: medSeed.doseLogs,
     notifications,
     auditLogs,
   };
@@ -454,7 +556,18 @@ class PulseoraStore {
     try {
       if (fs.existsSync(DB_FILE)) {
         const raw = fs.readFileSync(DB_FILE, 'utf8');
-        return JSON.parse(raw) as PulseoraDatabase;
+        const parsed = JSON.parse(raw) as Partial<PulseoraDatabase>;
+        if (!Array.isArray(parsed.medications) || !Array.isArray(parsed.doseLogs)) {
+          const medSeed = createSeedMedications();
+          const hydrated: PulseoraDatabase = {
+            ...(parsed as PulseoraDatabase),
+            medications: Array.isArray(parsed.medications) ? parsed.medications : medSeed.medications,
+            doseLogs: Array.isArray(parsed.doseLogs) ? parsed.doseLogs : medSeed.doseLogs,
+          };
+          this.save(hydrated);
+          return hydrated;
+        }
+        return parsed as PulseoraDatabase;
       }
     } catch {
       // Fallback to fresh seed if corrupted

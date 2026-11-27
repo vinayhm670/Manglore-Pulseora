@@ -5,7 +5,13 @@ import {
   LANGUAGE_CAPABILITIES,
   normalizeMultilingualText,
 } from '../src/lib/language.ts';
-import type { LanguagePreference, SupportedLanguageCode } from '../src/types/pulseora.ts';
+import type {
+  LanguagePreference,
+  MedicationItem,
+  MedicationSlotEvaluation,
+  MedicationTimeWindowPrediction,
+  SupportedLanguageCode,
+} from '../src/types/pulseora.ts';
 
 function getGeminiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -246,5 +252,158 @@ export async function synthesizeCompanionSpeech(params: {
     locale: capability.locale,
     voiceName: chosenVoice,
     provider: 'gemini-3.8-flash-lite-tts',
+  };
+}
+
+export async function generateMedicationGuidance(params: {
+  query: string;
+  preferredLanguage: LanguagePreference;
+  userName: string;
+  medications: MedicationItem[];
+  evaluations: MedicationSlotEvaluation[];
+  predictions: MedicationTimeWindowPrediction[];
+}) {
+  const cleanQuery = normalizeMultilingualText(params.query);
+  const detection = detectMessageLanguage(cleanQuery, params.preferredLanguage);
+  const targetLang = detection.language;
+  const capability = LANGUAGE_CAPABILITIES[targetLang];
+
+  const scheduleSummary = params.medications
+    .map(
+      (m) =>
+        `- ${m.name} (${m.dosage}): Appearance="${m.appearance}", Purpose="${m.purposePlain}", Meal="${m.mealTiming}", Times=[${m.scheduledTimes.join(', ')}], Critical=${m.criticalMedication}`
+    )
+    .join('\n');
+
+  const todayStatus = params.evaluations
+    .map(
+      (e) =>
+        `- ${e.medication.name} at ${e.scheduledTime}: ${e.status}${e.earlyWarningReason ? ` (${e.earlyWarningReason})` : ''}`
+    )
+    .join('\n');
+
+  const predictionSummary = params.predictions
+    .map(
+      (p) =>
+        `- ${p.windowLabel}: adherence ${p.adherenceRatePercent}%, risk=${p.riskLevel}, recommendedNudge=${p.recommendedNudgeTime ?? 'N/A'}`
+    )
+    .join('\n');
+
+  const baseLangPrompt = buildMultilingualSystemPrompt(targetLang, detection);
+  const systemInstruction = `${baseLangPrompt}
+
+Additional Role — PULSEORA SeniorCare Tablet & Schedule Assistant for ${params.userName}:
+You help older adults and caregivers understand WHICH tablet matches a description/time and WHEN to take saved tablets safely.
+Strict Safety Guardrails:
+1. NEVER prescribe new medicines, change dosages, or tell someone to start/stop a prescription medicine.
+2. If the user asks about a forgotten/missed tablet: ALWAYS state clearly "Never take a double dose without checking with your doctor or pharmacist", check their saved schedule below, and advise contacting their doctor or caregiver if it is a critical medication.
+3. Keep explanations warm, calm, very easy for an elderly person to read (short clear numbered points, large-print style wording).
+4. If the user describes a tablet appearance (colour/shape) or asks "which tablet for morning/evening", match it accurately against the SAVED CABINET below. If it is not in the saved cabinet, state clearly that it is not listed in their saved schedule and advise checking the strip label / calling their pharmacist or caregiver.
+
+SAVED TABLET CABINET:
+${scheduleSummary || '(No tablets saved yet)'}
+
+TODAY'S DOSE STATUS:
+${todayStatus || '(No doses evaluated)'}
+
+ADHERENCE & OPTIMAL TIME PREDICTIONS:
+${predictionSummary || '(Insufficient history)'}`;
+
+  const ai = getGeminiClient();
+  let answer = '';
+  let usedModel = 'gemini-4-hydrogen';
+
+  try {
+    const response = await Promise.race([
+      ai.models.generateContent({
+        model: 'gemini-4-hydrogen',
+        contents: [
+          {
+            role: 'user',
+            parts: [{ text: cleanQuery }],
+          },
+        ],
+        config: {
+          systemInstruction,
+        },
+      }),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('GEMINI_TIMEOUT_FALLBACK')), 8000)
+      ),
+    ]);
+    answer = normalizeMultilingualText(response.text ?? '');
+  } catch (err) {
+    const errText = err instanceof Error ? err.message : String(err);
+    const isTransient =
+      errText.includes('503') ||
+      errText.includes('UNAVAILABLE') ||
+      errText.includes('429') ||
+      errText.includes('GEMINI_TIMEOUT_FALLBACK');
+    if (!isTransient) {
+      throw err;
+    }
+  }
+
+  if (!answer) {
+    // Deterministic schedule-based fallback using user's actual saved medications when Gemini experiences transient 503 high demand
+    usedModel = 'saved-schedule-fallback';
+    const qLower = cleanQuery.toLowerCase();
+    const matchedMeds = params.medications.filter((m) => {
+      const hay = `${m.name} ${m.appearance} ${m.purposePlain} ${m.mealTiming} ${m.scheduledTimes.join(' ')}`.toLowerCase();
+      return (
+        (qLower.includes('before food') && m.mealTiming === 'Before food') ||
+        (qLower.includes('after food') && m.mealTiming === 'After food') ||
+        (qLower.includes('bedtime') && m.mealTiming === 'Bedtime') ||
+        (qLower.includes('morning') && m.scheduledTimes.some((t) => Number(t.split(':')[0]) < 12)) ||
+        (qLower.includes('evening') && m.scheduledTimes.some((t) => Number(t.split(':')[0]) >= 17 && Number(t.split(':')[0]) < 21)) ||
+        (qLower.includes('night') && m.scheduledTimes.some((t) => Number(t.split(':')[0]) >= 21)) ||
+        qLower.split(/\s+/).some((w) => w.length >= 4 && hay.includes(w))
+      );
+    });
+    const listToShow = matchedMeds.length > 0 ? matchedMeds : params.medications;
+    const forgotIntent = /(forgot|miss|late|skip|भूल|मरे|ಮರೆ|तैम|समय)/.test(qLower);
+
+    if (targetLang === 'hi') {
+      const lines = listToShow.map(
+        (m, idx) => `${idx + 1}. ${m.name} (${m.dosage}) — समय: ${m.scheduledTimes.join(', ')} (${m.mealTiming})। पहचान: ${m.appearance}।`
+      );
+      answer = `${
+        forgotIntent
+          ? 'यदि आप गोली लेना भूल गए हैं, तो कृपया डॉक्टर या फार्मासिस्ट से पूछे बिना कभी भी दोहरी (double) खुराक न लें।\n\n'
+          : ''
+      }आपकी सहेजी गई तालिका के अनुसार:\n${lines.join('\n') || 'अभी कोई गोली सहेजी नहीं गई है।'}`;
+    } else if (targetLang === 'kn') {
+      const lines = listToShow.map(
+        (m, idx) => `${idx + 1}. ${m.name} (${m.dosage}) — ಸಮಯ: ${m.scheduledTimes.join(', ')} (${m.mealTiming}). ಗುರುತು: ${m.appearance}.`
+      );
+      answer = `${
+        forgotIntent
+          ? 'ನೀವು ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಲು ಮರೆತಿದ್ದರೆ, ದಯವಿಟ್ಟು ವೈದ್ಯರು ಅಥವಾ ಔಷಧಿಗಾರರನ್ನು ಕೇಳದೆ ಎರಡು ಮಾತ್ರೆಗಳನ್ನು ಒಟ್ಟಿಗೆ ತೆಗೆದುಕೊಳ್ಳಬೇಡಿ.\n\n'
+          : ''
+      }ನಿಮ್ಮ ಉಳಿಸಿದ ವೇಳಾಪಟ್ಟಿಯ ಪ್ರಕಾರ:\n${lines.join('\n') || 'ಯಾವುದೇ ಮಾತ್ರೆಗಳು ಉಳಿಸಲಾಗಿಲ್ಲ.'}`;
+    } else {
+      const lines = listToShow.map(
+        (m, idx) =>
+          `${idx + 1}. ${m.name} (${m.dosage}) at ${m.scheduledTimes.join(', ')} — ${m.mealTiming}. Look for: ${m.appearance}. (${m.purposePlain})`
+      );
+      const highRisk = params.predictions.find((p) => p.riskLevel === 'High');
+      answer = `${
+        forgotIntent
+          ? 'If you forgot a dose: NEVER take a double dose without checking with your doctor or pharmacist first.\n\n'
+          : ''
+      }Based on your saved tablet cabinet:\n${lines.join('\n') || 'No saved tablets found.'}${
+        highRisk ? `\n\nEarly Timing Tip: ${highRisk.insight}` : ''
+      }`;
+    }
+  }
+
+  return {
+    answer,
+    detectedLanguage: targetLang,
+    detection,
+    capabilities: capability,
+    model: usedModel,
+    disclaimer:
+      'Schedule & identification support only — never double a missed dose or change tablets without consulting your doctor or pharmacist.',
   };
 }

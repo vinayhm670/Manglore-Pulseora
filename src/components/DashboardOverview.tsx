@@ -7,6 +7,7 @@ import {
   Droplets,
   HeartPulse,
   PhoneCall,
+  Pill,
   ShieldAlert,
   Sparkles,
   Thermometer,
@@ -15,6 +16,8 @@ import { VitalsTrendChart } from './VitalsTrendChart.tsx';
 import type {
   CycleEstimation,
   HealthAlert,
+  MedicationSlotEvaluation,
+  MedicationTimeWindowPrediction,
   MentalWellnessEntry,
   PersonalBaseline,
   UserProfile,
@@ -30,6 +33,8 @@ interface DashboardOverviewProps {
   wellness: MentalWellnessEntry[];
   cycleEstimation: CycleEstimation | null;
   womenCareVisible: boolean;
+  medicationEvaluations?: MedicationSlotEvaluation[];
+  medicationPredictions?: MedicationTimeWindowPrediction[];
   onNavigate: (tab: string) => void;
   onQuickWater?: () => void;
 }
@@ -50,6 +55,8 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
   wellness,
   cycleEstimation,
   womenCareVisible,
+  medicationEvaluations = [],
+  medicationPredictions = [],
   onNavigate,
   onQuickWater,
 }) => {
@@ -141,6 +148,14 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             className="px-3.5 py-2 rounded-lg bg-[#721B2E] hover:bg-[#5A1423] text-white text-xs font-semibold transition-colors whitespace-nowrap"
           >
             Log Vitals
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('medications')}
+            className="px-3.5 py-2 rounded-lg border border-[#D8CEC0] bg-[#FAF7F2] hover:border-[#721B2E] text-xs font-semibold text-[#721B2E] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+          >
+            <Pill className="w-3.5 h-3.5" />
+            Tablets & Meds
           </button>
           <button
             type="button"
@@ -275,8 +290,34 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
       </div>
 
-      {/* Module Summaries: Mental Wellness, WomenCare, Alerts, SHAKTI */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {/* Module Summaries: SeniorCare Tablets, Mental Wellness, WomenCare, SHAKTI */}
+      <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="bg-white border border-[#E6DDD0] rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-[#1F1A1C]">SeniorCare Tablets</h3>
+              <Pill className="w-4 h-4 text-[#721B2E]" />
+            </div>
+            <p className="mt-2 text-sm text-[#574B4F]">
+              {medicationEvaluations.length === 0
+                ? 'No daily tablets scheduled yet.'
+                : medicationEvaluations[0].status === 'Missed'
+                  ? `Missed: ${medicationEvaluations[0].medication.name} (${medicationEvaluations[0].scheduledTime}).`
+                  : medicationEvaluations[0].status === 'Due Soon'
+                    ? `Due soon: ${medicationEvaluations[0].medication.name} (${medicationEvaluations[0].scheduledTime} · ${medicationEvaluations[0].medication.mealTiming}).`
+                    : `Next: ${medicationEvaluations[0].medication.name} at ${medicationEvaluations[0].scheduledTime}.`}
+              {medicationPredictions.some((p) => p.riskLevel === 'High') &&
+                ` High forgetfulness risk in ${medicationPredictions.find((p) => p.riskLevel === 'High')?.windowLabel.split(' ')[0]}.`}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('medications')}
+            className="mt-4 text-left text-xs font-semibold text-[#721B2E] hover:underline"
+          >
+            Open Tablets & AI Guide →
+          </button>
+        </div>
         <div className="bg-white border border-[#E6DDD0] rounded-xl p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
