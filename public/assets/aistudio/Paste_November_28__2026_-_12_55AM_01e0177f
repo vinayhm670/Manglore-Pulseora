@@ -1,0 +1,1001 @@
+# PULSEORA — COMPLETE MASTER WEBSITE DEVELOPMENT PROMPT
+## Advanced AI Healthcare, Women's Wellness & Safety Ecosystem
+### Complete Website + Mobile PWA + Multilingual AI Voice Assistant
+
+Act as a senior full-stack developer, AI engineer, healthcare technology architect, multilingual speech-processing engineer, cybersecurity specialist and premium product designer.
+
+Your responsibility is to inspect, repair, upgrade and complete my existing PULSEORA website.
+
+Do not create a superficial UI prototype. Implement functional frontend and backend workflows, connect the existing integrations, repair broken features, test all important interactions and deliver a complete responsive application.
+
+The project must be suitable for a national-level hackathon demonstration and designed with a realistic path towards deployment.
+
+# 1. PRODUCT IDENTITY
+
+Product name: PULSEORA
+
+Tagline: Listen to Your Health. Detect Early. Respond Smarter.
+
+Brand identity: Premium Indian Healthcare Innovation.
+
+PULSEORA is an integrated AI-powered healthcare and women's safety platform that brings together:
+
+1. Physical health monitoring.
+2. Mental wellness.
+3. Women's health and menstrual wellness.
+4. Multilingual AI health companion.
+5. Preventive health guidance.
+6. Emergency health alerts.
+7. SHAKTI women's safety ecosystem.
+8. Routine-Aware Safety.
+9. Caregiver and doctor communication.
+10. Personalised health insights and reports.
+
+The platform must feel like a real healthcare product, not a collection of disconnected hackathon features.
+
+# 2. IMPORTANT DEVELOPMENT INSTRUCTIONS
+
+Before changing the code:
+
+- Inspect the complete existing project structure.
+- Identify the frontend and backend frameworks.
+- Inspect existing API integrations and database structure.
+- Identify broken voice assistant functionality.
+- Identify layout problems and responsive design issues.
+- Check existing components before replacing them.
+- Preserve features that are already working.
+- Do not unnecessarily rewrite the entire application.
+- Do not remove existing working Kannada or English voice functionality.
+- Do not replace working APIs with mock implementations.
+- Do not remove existing user data or configurations.
+- Fix the root cause of errors instead of applying temporary visual workarounds.
+
+Use the existing architecture wherever possible. If a component needs restructuring, do so without breaking other modules.
+
+# 3. DESIGN SYSTEM AND BRANDING
+
+Create a premium healthcare design using:
+
+- Deep wine red / burgundy.
+- Warm ivory.
+- Soft sand.
+- Muted teal.
+- Professional healthcare blue.
+- Green for normal status.
+- Amber for warnings.
+- Red for critical alerts.
+
+Avoid:
+- Completely dark interfaces.
+- Excessively white interfaces.
+- Excessive gradients.
+- Oversized decorative elements.
+- Crowded dashboards.
+- Tiny text.
+- Unnecessary animations.
+- Generic AI-generated dashboard styling.
+
+Use elegant typography, clear hierarchy, rounded cards, subtle shadows, consistent spacing, professional icons and readable charts.
+
+The experience should look modern, trustworthy, premium and suitable for Indian healthcare users.
+
+# 4. COMPLETE RESPONSIVE WEBSITE
+
+The website must work correctly on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Android mobile.
+- iPhone.
+- Small mobile screens.
+
+Implement responsive navigation, cards, charts, tables, dashboards, forms and modals.
+
+No horizontal overflow.
+
+No cut-off content.
+
+No overlapping cards.
+
+No floating elements covering important content.
+
+All buttons must have working actions.
+
+# 5. DASHBOARD AND NAVIGATION
+
+Create a central dashboard with:
+
+- Personalised greeting.
+- Current date and time.
+- Overall health overview.
+- Physical health summary.
+- Mental wellness summary.
+- Women's health summary.
+- Recent alerts.
+- AI recommendations.
+- Recent activities.
+- Health trend charts.
+- Quick actions.
+- Emergency assistance.
+
+Greeting must be based on the authenticated user's actual profile name.
+
+Use the correct time-based greeting:
+
+- Good morning.
+- Good afternoon.
+- Good evening.
+
+Never hardcode a wrong name or use a similar but incorrect name.
+
+The dashboard should provide a clear overview without overwhelming the user.
+
+# 6. CRITICAL UI FIX — RIGHT-SIDE PULSEORA COMPANION
+
+The current right-side PULSEORA Companion panel is not fitting correctly on the website.
+
+Fix this properly.
+
+Do not simply reduce the font size or hide the content.
+
+Inspect the existing workspace layout, parent containers, grid columns, flex behaviour, sidebar widths, overflow and positioning.
+
+Requirements:
+
+1. Keep the PULSEORA Companion aligned inside the main website layout.
+2. Keep it within the available viewport width.
+3. Prevent it from extending beyond the right edge.
+4. Prevent horizontal scrolling.
+5. Prevent content from overlapping the dashboard.
+6. Give it a consistent responsive width.
+7. Ensure its chat messages wrap correctly.
+8. Keep the input box completely visible.
+9. Keep the send button inside the input area.
+10. Keep the header and action buttons aligned.
+11. Make the chat area independently scrollable.
+12. Preserve readable spacing.
+13. Ensure the panel does not cover important dashboard content.
+14. Support desktop, tablet and mobile layouts.
+
+Desktop:
+- Use a balanced dashboard-and-companion layout.
+- The companion must occupy a defined grid column.
+- Maintain consistent gaps and alignment.
+- Use min-width: 0 where required to prevent grid overflow.
+- Use appropriate max-width and width constraints.
+
+Tablet:
+- Reduce panel width or reposition it appropriately.
+- Do not allow overlapping columns.
+
+Mobile:
+- Do not force the desktop right-side layout.
+- Convert the companion into a dedicated page, expandable panel or bottom-sheet interface.
+- Keep the input and send controls accessible.
+- Ensure the full chat conversation fits the screen.
+
+The final layout must be visually aligned and usable.
+
+# 7. PHYSICAL HEALTH MONITORING
+
+Create a complete physical health dashboard.
+
+Monitor and display available measurements:
+
+- Heart rate.
+- Blood oxygen (SpO₂).
+- Body temperature.
+- Blood pressure where available.
+- Sleep duration.
+- Sleep quality.
+- Daily activity.
+- Steps.
+- Symptoms.
+- Hydration reminders.
+
+Show:
+- Current reading.
+- Previous reading.
+- Daily average.
+- Weekly trend.
+- Monthly trend.
+- Personal baseline.
+- Unusual changes.
+- Measurement timestamp.
+- Measurement source.
+
+Support wearable integration through available APIs or Bluetooth integrations.
+
+Never fabricate real wearable readings.
+
+If sample data is used for demonstrations, label it clearly as sample or simulated data.
+
+## Personal baseline learning
+
+Implement personalised health baselines.
+
+The system should learn normal patterns from available historical data, ideally using a rolling 14-day baseline when sufficient reliable measurements exist.
+
+Compare measurements against:
+
+- Personal baseline.
+- Time of day.
+- Recent trends.
+- Activity context.
+- Available symptoms.
+
+Avoid relying only on fixed population thresholds.
+
+Show understandable explanations for unusual readings.
+
+# 8. EARLY HEALTH WARNING ENGINE
+
+Implement a deterministic health alert engine.
+
+Statuses:
+
+- Normal.
+- Monitor.
+- High Risk.
+- Critical.
+
+The engine should consider:
+- Measurement severity.
+- Change from personal baseline.
+- Duration.
+- Repeated unusual readings.
+- Multiple available health signals.
+- User-reported symptoms.
+
+Each alert should display:
+
+- What changed.
+- Which measurement triggered it.
+- When it happened.
+- Why it was flagged.
+- Recommended next step.
+- Whether caregiver notification was attempted.
+- Whether the alert was acknowledged.
+
+Do not allow the AI language model to independently determine emergency severity.
+
+Use validated deterministic rules for alert classification. The AI may explain the result in simple language.
+
+This system is an early-warning support tool, not a medical diagnosis or replacement for emergency care.
+
+# 9. MENTAL WELLNESS MODULE
+
+Create a separate mental wellness dashboard.
+
+Features:
+
+- Daily mood check-in.
+- Stress tracking.
+- Energy levels.
+- Sleep quality.
+- Emotional wellness journal.
+- Mood history.
+- Weekly trends.
+- Breathing exercises.
+- Relaxation guidance.
+- Grounding exercises.
+- Healthy sleep suggestions.
+- Personalised wellness recommendations.
+
+The AI assistant should respond empathetically and avoid judging the user.
+
+Never diagnose a mental health condition based on a mood entry.
+
+If a user indicates immediate self-harm danger, prioritise immediate human support and appropriate emergency resources.
+
+# 10. WOMENCARE / CYCLESENSE
+
+Create a dedicated women's healthcare module.
+
+Features:
+
+- Menstrual calendar.
+- Period start and end dates.
+- Cycle length.
+- Estimated next period.
+- Bleeding intensity.
+- Cramps and pelvic pain.
+- Mood changes.
+- Fatigue.
+- Sleep changes.
+- Optional temperature and heart-rate trends.
+- Symptom history.
+- Private reminders.
+- Personalised wellness information.
+
+Provide:
+- Cycle calendar.
+- Monthly overview.
+- Previous cycle history.
+- Estimated next-period window.
+- Symptom trends.
+- Helpful self-care guidance.
+
+The assistant can provide general information about hydration, rest, nutrition, exercise and menstrual wellness.
+
+Include appropriate warning guidance for severe or sudden pelvic pain, fainting, unusually heavy bleeding and fever associated with pelvic pain.
+
+Cycle predictions must be presented as estimates, not medical certainty or contraception advice.
+
+Menstrual data must remain private by default. Sharing requires explicit consent.
+
+# 11. MULTILINGUAL AI COMPANION — HIGHEST PRIORITY
+
+The existing assistant supports Kannada and English reasonably well, but Hindi is not working correctly.
+
+Fix Hindi without changing or breaking the existing Kannada and English functionality.
+
+Also implement automatic language recognition so the user can communicate naturally in their language and receive a response in that same language.
+
+Do not create a separate translator module.
+
+The PULSEORA Companion itself must handle multilingual conversations.
+
+## 11.1 Language requirements
+
+At minimum, explicitly validate:
+
+- English.
+- Kannada.
+- Hindi.
+- Tulu.
+
+The language architecture must be extensible to additional languages.
+
+When the user speaks or types in a language supported by the configured AI and speech providers, the assistant must:
+
+1. Recognise the language.
+2. Understand the original message.
+3. Preserve its meaning.
+4. Generate an appropriate response.
+5. Reply in the same language.
+6. Use the corresponding TTS voice if verified speech support exists.
+
+Do not assume that a language is voice-supported just because the text model understands it.
+
+Maintain separate capability information for text understanding, ASR and TTS.
+
+## 11.2 Fix Hindi without disturbing Kannada and English
+
+Inspect the existing implementation and identify why Hindi is failing.
+
+Check:
+
+- Incorrect language codes.
+- Wrong locale mapping.
+- Hindi ASR configuration.
+- Hindi TTS configuration.
+- Unicode and Devanagari rendering.
+- Incorrect API request payloads.
+- Wrong provider model selection.
+- Hardcoded English response instructions.
+- Language detection overriding the selected language.
+- Incorrect fallback logic.
+- Frontend-to-backend language mapping.
+- Browser speech recognition limitations.
+
+Use the correct Hindi locale and provider-supported identifiers.
+
+Ensure Devanagari text displays correctly.
+
+Hindi must work independently across:
+- Text input.
+- Voice input.
+- Speech recognition.
+- AI response generation.
+- Text-to-speech.
+- Conversation history.
+- Voice playback.
+
+Do not modify the working Kannada and English provider configurations unless a shared bug requires a carefully tested correction.
+
+After every change, run regression tests for Kannada and English.
+
+## 11.3 Automatic language recognition
+
+Implement a dedicated language detection layer.
+
+Priority:
+
+1. Explicit user-selected language.
+2. Reliable language detection from the user's input.
+3. Conversation context when the input is ambiguous.
+4. Ask for clarification when confidence is insufficient.
+
+The system should recognise the language of each new user message.
+
+It must not assume the entire conversation will always remain in one language.
+
+Example:
+
+- User asks in Kannada → answer in Kannada.
+- User asks in English → answer in English.
+- User asks in Hindi → answer in Hindi.
+- User asks in Tulu → answer in Tulu when the text model can reliably handle it.
+- User switches from Hindi to English → respond in English.
+- User switches from English to Kannada → respond in Kannada.
+
+If the user uses a language outside the currently verified capabilities:
+- Detect the language when possible.
+- Do not silently translate the request into an unrelated language.
+- Do not claim speech recognition or TTS works when it does not.
+- Use text-based support when the AI model can reliably respond in that language.
+- Clearly explain any unavailable speech capability.
+- Ask the user to select a supported language if the request cannot be understood confidently.
+
+For mixed-language speech, preserve the user's natural code-switching where supported.
+
+## 11.4 Speech-to-text architecture
+
+Implement modular ASR.
+
+The flow:
+
+Microphone → Audio capture → Speech recognition → Language identification → Transcription → AI processing.
+
+Requirements:
+- Correct locale configuration.
+- Proper microphone permission handling.
+- Recording state.
+- Listening indicator.
+- Silence detection.
+- Retry option.
+- Editable transcription.
+- Clear error handling.
+- Cancellation.
+- Text-input fallback.
+
+Do not use one hardcoded locale for every language.
+
+Do not depend entirely on browser-native speech recognition because browser and operating-system language support varies.
+
+## 11.5 AI response generation
+
+Send the original recognised text to the AI model with:
+
+- Detected language.
+- User-selected language preference.
+- Relevant conversation context.
+- Relevant authorised health information.
+- Safety instructions.
+
+System instruction:
+
+"You are PULSEORA, an empathetic multilingual healthcare companion. Identify the language of each incoming user message. Reply in the same language by default. Preserve the original meaning and cultural context. Do not unnecessarily translate messages into English. Never invent medical facts. Provide clear, simple and responsible health guidance. If the language cannot be identified confidently, ask the user to clarify."
+
+For medical content, preserve critical terms and numerical measurements accurately.
+
+## 11.6 Text-to-speech architecture
+
+Implement separate TTS adapters for each verified voice capability.
+
+Do not use a Kannada voice to claim Hindi support.
+
+Do not use an English voice to claim Tulu support.
+
+Do not silently fall back to an incorrect language.
+
+Requirements:
+- Correct voice selection.
+- Correct locale.
+- Natural pronunciation.
+- Proper number reading.
+- Natural pauses.
+- Playback controls.
+- Replay.
+- Stop.
+- Error handling.
+- Long-response handling.
+
+If a provider does not support a language, provide a clear text response and explain the speech limitation.
+
+## 11.7 Voice modulation controls
+
+Where the actual provider supports them, provide:
+
+- Voice selection.
+- Speech speed.
+- Pitch.
+- Speaking style.
+- Playback volume.
+- Automatic voice playback.
+- Repeat.
+- Stop.
+
+Never display fake controls.
+
+Disable unsupported controls and show a clear explanation.
+
+## 11.8 Voice assistant interface
+
+Build a premium conversational assistant with:
+
+- Microphone button.
+- Waveform.
+- Listening indicator.
+- Processing indicator.
+- Speaking indicator.
+- Transcribed user message.
+- AI response.
+- Text input.
+- Language preference.
+- Voice settings.
+- Replay and stop.
+- Conversation history.
+
+States:
+
+Idle → Listening → Transcribing → Thinking → Speaking → Completed.
+
+The UI must reflect actual system activity. Never show fake microphone or playback animations.
+
+# 12. PULSEORA HEALTH COACH
+
+The companion should proactively provide useful, non-diagnostic wellness guidance.
+
+Examples:
+
+- Remind the user to drink water.
+- Suggest taking a short break.
+- Explain unusual sleep patterns.
+- Provide general healthy eating guidance.
+- Suggest appropriate rest.
+- Explain cycle-related self-care.
+- Encourage professional medical advice when symptoms warrant it.
+- Help the user understand health reports.
+
+Personalisation must use authorised user information.
+
+Avoid excessive or repetitive notifications.
+
+# 13. EMERGENCY HEALTH RESPONSE
+
+Create a structured emergency workflow.
+
+When the deterministic health engine detects a configured critical condition:
+
+1. Display a prominent warning.
+2. Explain the triggering measurement.
+3. Provide an appropriate immediate action.
+4. Offer emergency contact options.
+5. Notify selected caregivers where consent and integration permit.
+6. Notify a configured doctor only through an actual supported integration.
+7. Track delivery and acknowledgement where available.
+
+Show clear statuses:
+
+- Alert generated.
+- Notification attempted.
+- Delivery confirmed, if supported.
+- Acknowledged.
+- Assistance in progress.
+- Resolved.
+
+Never claim that a doctor or caregiver received an alert without confirmation.
+
+Provide an appropriate Indian emergency calling option, including 112.
+
+Do not automatically diagnose a heart attack or stroke from wearable measurements.
+
+# 14. SHAKTI — WOMEN'S SAFETY ECOSYSTEM
+
+Create a dedicated safety ecosystem, not just an SOS button.
+
+SHAKTI must contain four major layers:
+
+PREVENT → PROTECT → RESPOND → IMPROVE.
+
+## 14.1 Discreet SOS
+
+Features:
+- Quick SOS.
+- User location.
+- Timestamp.
+- Location accuracy.
+- Trusted contact selection.
+- Emergency calling option.
+- Notification status.
+- Incident timeline.
+- Optional nearby Help Point request.
+
+The user must be able to cancel accidental activation safely.
+
+Do not claim silent SMS or automatic emergency calling from a browser unless a genuine supported integration exists.
+
+## 14.2 Verified Help Point Network
+
+Display participating:
+- Pharmacies.
+- Hospitals.
+- Clinics.
+- College security offices.
+- Shops.
+- Transport help desks.
+- Authorised support centres.
+
+Show verification status.
+
+Demo locations must be explicitly labelled as demo data.
+
+Never invent real partnerships.
+
+## 14.3 Safe Passage
+
+Allow users to:
+
+- Enter destination.
+- Start a journey.
+- Set expected arrival.
+- Select trusted contacts.
+- Set check-in intervals.
+- Confirm arrival.
+- Report that help is needed.
+
+If a check-in is missed:
+- Send a reminder.
+- Offer a discreet response.
+- Escalate to the next selected contact according to consent-based rules.
+
+A missed check-in is not proof of an assault.
+
+## 14.4 SafeSpace
+
+Allow users to report:
+- Broken streetlights.
+- Unsafe routes.
+- Isolated areas.
+- Unsafe transport stops.
+- Harassment concerns.
+- Other safety issues.
+
+Provide a map and reporting dashboard.
+
+Use moderation and privacy safeguards.
+
+Do not publicly display unverified allegations as confirmed crimes.
+
+# 15. SIGNATURE INNOVATION — ROUTINE-AWARE SAFETY
+
+Implement PULSEORA's advanced consent-based Routine-Aware Safety system.
+
+Purpose:
+
+Help identify situations in which a woman may be unable to manually press SOS.
+
+Use only permitted information such as:
+- Opted-in location.
+- Planned journeys.
+- Expected arrival times.
+- Missed check-ins.
+- Historical activity patterns.
+- Wearable activity, if connected.
+
+Potential signals:
+- Long inactivity during a planned journey.
+- Missed expected arrival.
+- Repeated missed check-ins.
+- Unexpected route deviation.
+- Unusual combinations of permitted signals.
+
+Do not treat one unusual signal as proof of danger.
+
+Workflow:
+
+1. Detect a potential anomaly.
+2. Create a Routine Safety Event.
+3. Send a discreet safety check to the user or selected trusted contact.
+4. Allow the user to respond:
+   - I'm safe.
+   - I need help.
+   - Call me.
+   - Not now.
+5. If the user does not respond, apply the previously configured timeout and escalation policy.
+6. Record the event and response history.
+
+Safety requirements:
+
+- Explicit consent.
+- Enable/disable control.
+- Pause feature.
+- Trusted contact management.
+- Data permissions.
+- Configurable check-in windows.
+- Escalation settings.
+- Event history.
+- Delete data option.
+- No silent microphone or camera.
+- No automatic emergency-service call based solely on AI suspicion or non-response.
+- No fabricated GPS or cellular triangulation.
+
+Demo mode must use test contacts and clearly labelled simulated events.
+
+# 16. CAREGIVER AND DOCTOR DASHBOARD
+
+Provide authorised role-based access.
+
+Caregiver dashboard:
+- Linked user health overview.
+- Alerts.
+- Recent measurements.
+- Acknowledgement controls.
+- Notification history.
+- Relevant emergency events.
+
+Doctor dashboard:
+- Authorised patient information.
+- Health trends.
+- Alert history.
+- Relevant reports.
+- Review and acknowledgement.
+
+Only share data with explicit user consent and appropriate access permissions.
+
+Do not give every user access to every patient's records.
+
+# 17. NOTIFICATIONS AND OFFLINE EXPERIENCE
+
+Create a notification centre for:
+
+- Health warnings.
+- Wellness reminders.
+- Cycle reminders.
+- Safe Passage reminders.
+- SOS updates.
+- Caregiver responses.
+- Routine-Aware Safety events.
+
+Implement PWA functionality.
+
+Where technically supported:
+- Cache the application shell.
+- Preserve access to selected recent information.
+- Queue permitted updates for synchronisation.
+- Show network status.
+- Display offline/online indicators.
+- Provide appropriate retry controls.
+
+For network failure:
+- Display a visible warning.
+- Play a local sound only where the user has enabled it and the browser permits it.
+- Queue supported data updates.
+- Sync when connectivity returns.
+- Clearly identify unsent notifications.
+
+Do not claim that browser notifications, SMS or background location always work offline.
+
+# 18. TECHNICAL ARCHITECTURE
+
+Preserve the existing working architecture after inspecting the repository.
+
+Preferred architecture where compatible:
+
+Frontend:
+- Next.js 14 App Router.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+- Recharts.
+- TanStack Query.
+- next-intl.
+- PWA support.
+
+Backend:
+- FastAPI.
+- Async endpoints.
+- WebSockets where required.
+- Pydantic v2.
+- SQLAlchemy 2.
+- Alembic.
+
+Database:
+- PostgreSQL.
+- TimescaleDB where time-series storage is required.
+
+AI:
+- Secure server-side AI integration.
+- Modular language detection.
+- Independent ASR and TTS adapters.
+- Deterministic emergency rules.
+
+If the existing project uses another architecture, do not migrate without a strong technical reason.
+
+Organise the application into maintainable modules.
+
+Use environment variables for credentials.
+
+Never expose API keys in frontend source code.
+
+# 19. SECURITY AND PRIVACY
+
+Implement:
+
+- Secure authentication.
+- Role-based access control.
+- Consent management.
+- Protected API routes.
+- Input validation.
+- Database access policies.
+- Encryption in transit.
+- Secure handling of sensitive health data.
+- Audit logs.
+- Session management.
+- Secure secrets.
+- Data deletion workflows.
+
+Women's health information and location data must have strict privacy controls.
+
+Do not store microphone recordings indefinitely without a clear user purpose and consent.
+
+Do not send personal health information to external AI providers unless necessary, authorised and appropriately protected.
+
+# 20. PREMIUM USER EXPERIENCE
+
+Create a consistent design across all modules.
+
+Every page should have:
+- Clear title.
+- Useful information hierarchy.
+- Functional actions.
+- Loading states.
+- Empty states.
+- Error states.
+- Success states.
+- Accessible contrast.
+- Responsive behaviour.
+
+Use realistic sample data only when clearly labelled.
+
+Provide smooth but subtle animations.
+
+Do not overload the interface with charts that do not help users make decisions.
+
+# 21. REQUIRED TESTING AND ACCEPTANCE CRITERIA
+
+Do not consider the project complete just because the website compiles.
+
+Test the actual workflows.
+
+## A. Voice assistant regression tests
+
+Test these independently:
+
+| Capability | Required result |
+|---|---|
+| English text | Understand and reply in English |
+| English voice | Recognise and speak English |
+| Kannada text | Understand and reply in Kannada |
+| Kannada voice | Preserve existing working functionality |
+| Hindi text | Understand and reply in Hindi |
+| Hindi voice | Recognise and speak Hindi using a verified Hindi voice |
+| Tulu text | Understand and reply in Tulu where supported |
+| Tulu voice | Use verified Tulu ASR/TTS or report unavailable |
+| Language switching | Correctly change response language |
+| Mixed-language input | Preserve meaning and natural code-mixing |
+| Playback | Play, stop and replay correctly |
+
+Hindi must be fixed without regressions in Kannada and English.
+
+## B. Companion layout tests
+
+Test:
+- Desktop right-side alignment.
+- Laptop viewport.
+- Tablet layout.
+- Small mobile viewport.
+- Long messages.
+- Long assistant responses.
+- Input and send button.
+- Chat scrolling.
+- Sidebar interaction.
+- No horizontal overflow.
+- No overlapping content.
+
+## C. Healthcare tests
+
+Test:
+- Measurement entry.
+- Health trends.
+- Personal baseline.
+- Unusual reading.
+- Alert explanation.
+- Caregiver notification workflow.
+- Acknowledgement.
+
+## D. WomenCare tests
+
+Test:
+- Period entry.
+- Cycle calendar.
+- Estimated date range.
+- Symptom tracking.
+- Private reminders.
+
+## E. SHAKTI tests
+
+Test:
+- SOS activation.
+- Location capture.
+- Trusted contact workflow.
+- Safe Passage.
+- Missed check-in.
+- Routine anomaly.
+- Discreet check-in.
+- Escalation.
+- Help Point request.
+- SafeSpace report.
+
+## F. Security tests
+
+Test:
+- Unauthorised access.
+- Role restrictions.
+- Consent checks.
+- API error handling.
+- Invalid input.
+- Sensitive data exposure.
+- Session protection.
+
+# 22. FINAL IMPLEMENTATION REQUIREMENTS
+
+Work through the existing application systematically.
+
+Priority order:
+
+1. Inspect the project and preserve working functionality.
+2. Fix Hindi recognition, response generation and TTS.
+3. Preserve and regression-test Kannada and English.
+4. Implement automatic language recognition.
+5. Implement same-language responses.
+6. Fix the right-side PULSEORA Companion layout.
+7. Test all voice states and error handling.
+8. Complete physical health monitoring.
+9. Complete mental wellness.
+10. Complete WomenCare.
+11. Complete SHAKTI.
+12. Complete Routine-Aware Safety.
+13. Complete caregiver and doctor workflows.
+14. Implement responsive mobile experience.
+15. Verify security and privacy.
+16. Run all available tests and production build.
+
+Do not stop after producing a design or a list of recommendations.
+
+Actually edit the existing code, implement the required features, connect real integrations where configured and test the resulting application.
+
+If a feature requires an API key, paid service, hardware device, native mobile permission or external partnership that is not available, implement the integration boundary and explain exactly what remains necessary. Never replace it with fake functionality and claim it is complete.
+
+# 23. FINAL DELIVERY REPORT
+
+After implementation, provide:
+
+1. Summary of changes.
+2. Files and components modified.
+3. Root cause of the Hindi voice failure.
+4. How Kannada and English were preserved.
+5. How automatic language detection works.
+6. Actual language and speech-provider capabilities.
+7. How the PULSEORA Companion layout was fixed.
+8. Features fully implemented.
+9. Features requiring external configuration.
+10. Test results.
+11. Remaining limitations.
+12. Steps to run the website locally.
+13. Production deployment instructions.
+
+FINAL GOAL:
+
+Deliver a complete, reliable and premium PULSEORA website that combines preventive healthcare, multilingual AI assistance, mental wellness, women's healthcare and intelligent safety.
+
+The assistant must understand the language the user communicates in and respond in that same language wherever the configured model supports it.
+
+Hindi must work correctly. Existing Kannada and English functionality must remain intact. Tulu must never be falsely represented as working voice support without genuine provider capability and native-speaker validation.
+
+The PULSEORA Companion must fit perfectly within the website layout on desktop, tablet and mobile.
+
+Build a real working product, not just a beautiful demonstration screen.

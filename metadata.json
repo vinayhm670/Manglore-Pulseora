@@ -1,0 +1,6 @@
+{
+  "name": "PULSEORA",
+  "description": "Listen to Your Health. Detect Early. Respond Smarter. Integrated AI healthcare, women's wellness, multilingual voice companion, and SHAKTI safety ecosystem.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

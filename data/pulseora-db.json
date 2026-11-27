@@ -1,0 +1,818 @@
+{
+  "users": [
+    {
+      "id": "user-ananya",
+      "email": "ananya@pulseora.in",
+      "name": "Ananya Rao",
+      "role": "patient",
+      "age": 27,
+      "city": "Bengaluru",
+      "preferredLanguage": "auto",
+      "linkedPatientIds": [
+        "user-ananya"
+      ],
+      "createdAt": "2026-10-13T09:15:00.000Z",
+      "passwordHash": "78d64b7109277f6d203a082a7abeca07:bcc9860dd8dfc400211c89dd7fdbbf0c5f4e08a146a7638dd2f1d380de621677b0bb8e3fe6fe62fd44b5d9c695281659249d5f2efbb1417199da284be2d31a19"
+    },
+    {
+      "id": "user-meera",
+      "email": "meera@pulseora.in",
+      "name": "Meera Rao",
+      "role": "caregiver",
+      "age": 54,
+      "city": "Bengaluru",
+      "preferredLanguage": "kn",
+      "linkedPatientIds": [
+        "user-ananya"
+      ],
+      "createdAt": "2026-10-13T09:15:00.000Z",
+      "passwordHash": "78d64b7109277f6d203a082a7abeca07:bcc9860dd8dfc400211c89dd7fdbbf0c5f4e08a146a7638dd2f1d380de621677b0bb8e3fe6fe62fd44b5d9c695281659249d5f2efbb1417199da284be2d31a19"
+    },
+    {
+      "id": "user-kavitha",
+      "email": "kavitha@pulseora.in",
+      "name": "Dr. Kavitha Nair",
+      "role": "doctor",
+      "city": "Bengaluru",
+      "preferredLanguage": "en",
+      "linkedPatientIds": [
+        "user-ananya"
+      ],
+      "createdAt": "2026-09-28T09:15:00.000Z",
+      "passwordHash": "78d64b7109277f6d203a082a7abeca07:bcc9860dd8dfc400211c89dd7fdbbf0c5f4e08a146a7638dd2f1d380de621677b0bb8e3fe6fe62fd44b5d9c695281659249d5f2efbb1417199da284be2d31a19"
+    },
+    {
+      "id": "user-rohan",
+      "email": "rohan@pulseora.in",
+      "name": "Rohan Verma",
+      "role": "patient",
+      "age": 31,
+      "city": "Pune",
+      "preferredLanguage": "hi",
+      "linkedPatientIds": [
+        "user-rohan"
+      ],
+      "createdAt": "2026-11-07T09:15:00.000Z",
+      "passwordHash": "78d64b7109277f6d203a082a7abeca07:bcc9860dd8dfc400211c89dd7fdbbf0c5f4e08a146a7638dd2f1d380de621677b0bb8e3fe6fe62fd44b5d9c695281659249d5f2efbb1417199da284be2d31a19"
+    }
+  ],
+  "consents": [
+    {
+      "userId": "user-ananya",
+      "shareVitalsWithCaregiver": true,
+      "shareAlertsWithCaregiver": true,
+      "shareMenstrualWithCaregiver": false,
+      "shareVitalsWithDoctor": true,
+      "shareAlertsWithDoctor": true,
+      "shareMenstrualWithDoctor": false,
+      "allowAiHealthContext": true,
+      "routineSafetyConsent": true,
+      "updatedAt": "2026-11-25T09:15:00.000Z"
+    },
+    {
+      "userId": "user-rohan",
+      "shareVitalsWithCaregiver": false,
+      "shareAlertsWithCaregiver": false,
+      "shareMenstrualWithCaregiver": false,
+      "shareVitalsWithDoctor": false,
+      "shareAlertsWithDoctor": false,
+      "shareMenstrualWithDoctor": false,
+      "allowAiHealthContext": true,
+      "routineSafetyConsent": false,
+      "updatedAt": "2026-11-22T09:15:00.000Z"
+    }
+  ],
+  "vitals": [
+    {
+      "id": "vital-2ae4c998",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-27T19:36:14.353Z",
+      "heartRate": 130,
+      "spo2": 90,
+      "temperature": 38.7,
+      "systolicBp": 118,
+      "diastolicBp": 76,
+      "sleepHours": 7.2,
+      "steps": 6400,
+      "hydrationMl": 1800,
+      "activityContext": "resting",
+      "symptoms": [
+        "Dizziness",
+        "Shortness of breath"
+      ],
+      "source": "Manual Entry",
+      "isSampleData": false
+    },
+    {
+      "id": "vital-seed-1",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-14T08:15:00.000Z",
+      "heartRate": 70,
+      "spo2": 99,
+      "temperature": 36.6,
+      "systolicBp": 114,
+      "diastolicBp": 74,
+      "sleepHours": 6.9,
+      "sleepQuality": "Fair",
+      "steps": 5800,
+      "hydrationMl": 1650,
+      "activityContext": "resting",
+      "symptoms": [],
+      "source": "Sample / Simulated Demo",
+      "isSampleData": true
+    },
+    {
+      "id": "vital-seed-2",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-15T08:15:00.000Z",
+      "heartRate": 71,
+      "spo2": 98,
+      "temperature": 36.7,
+      "systolicBp": 115,
+      "diastolicBp": 75,
+      "sleepHours": 7.3,
+      "sleepQuality": "Good",
+      "steps": 6520,
+      "hydrationMl": 1850,
+      "activityContext": "resting",
+      "symptoms": [],
+      "source": "Sample / Simulated Demo",
+      "isSampleData": true
+    },
+    {
+      "id": "vital-seed-3",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-16T08:15:00.000Z",
+      "heartRate": 72,
+      "spo2": 99,
+      "temperature": 36.8,
+      "systolicBp": 116,
+      "diastolicBp": 76,
+      "sleepHours": 7.6,
+      "sleepQuality": "Good",
+      "steps": 7240,
+      "hydrationMl": 2050,
+      "activityContext": "resting",
+      "symptoms": [],
+      "source": "Sample / Simulated Demo",
+      "isSampleData": true
+    },
+    {
+      "id": "vital-seed-4",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-17T08:15:00.000Z",
+      "heartRate": 73,
+      "spo2": 98,
+      "temperature": 36.6,
+      "systolicBp": 117,
+      "diastolicBp": 77,
+      "sleepHours": 8,
+      "sleepQuality": "Good",
+      "steps": 7960,
+      "hydrationMl": 2250,
+      "activityContext": "resting",
+      "symptoms": [],
+      "source": "Sample / Simulated Demo",
+      "isSampleData": true
+    },
+    {
+      "id": "vital-seed-5",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-18T08:15:00.000Z",
+      "heartRate": 74,
+      "spo2": 99,
+      "temperature": 36.7,
+      "systolicBp": 118,
+      "diastolicBp": 74,
+      "sleepHours": 6.9,
+      "sleepQuality": "Fair",
+      "steps": 8680,
+      "hydrationMl": 1650,
+      "activityContext": "resting",
+      "symptoms": [],
+      "source": "Sample / Simulated Demo",
+      "isSampleData": true
+    },
+    {
+      "id": "vital-seed-6",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-19T08:15:00.000Z",
+      "heartRate": 70,
+      "spo2": 98,
+      "temperature": 36.8,
+      "systolicBp": 119,
+      "diastolicBp": 75,
+      "sleepHours": 7.3,
+      "sleepQuality": "Good",
+      "steps": 5800,
+      "hydrationMl": 1850,
+      "activityContext": "resting",
+      "symptoms": [],
+      "source": "Sample / Simulated Demo",
+      "isSampleData": true
+    },
+    {
+      "id": "vital-seed-7",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-20T08:15:00.000Z",
+      "heartRate": 71,
+      "spo2": 99,
+      "temperature": 36.6,
+      "systolicBp": 114,
+      "diastolicBp": 76,
+      "sleepHours": 7.6,
+      "sleepQuality": "Good",
+      "steps": 6520,
+      "hydrationMl": 2050,
+      "activityContext": "resting",
+      "symptoms": [],
+      "source": "Sample / Simulated Demo",
+      "isSampleData": true
+    },
+    {
+      "id": "vital-seed-8",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-21T08:15:00.000Z",
+      "heartRate": 72,
+      "spo2": 98,
+      "temperature": 36.7,
+      "systolicBp": 115,
+      "diastolicBp": 77,
+      "sleepHours": 8,
+      "sleepQuality": "Good",
+      "steps": 7240,
+      "hydrationMl": 2250,
+      "activityContext": "resting",
+      "symptoms": [],
+      "source": "Sample / Simulated Demo",
+      "isSampleData": true
+    },
+    {
+      "id": "vital-seed-9",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-22T08:15:00.000Z",
+      "heartRate": 73,
+      "spo2": 99,
+      "temperature": 36.8,
+      "systolicBp": 116,
+      "diastolicBp": 74,
+      "sleepHours": 6.9,
+      "sleepQuality": "Fair",
+      "steps": 7960,
+      "hydrationMl": 1650,
+      "activityContext": "resting",
+      "symptoms": [],
+      "source": "Sample / Simulated Demo",
+      "isSampleData": true
+    },
+    {
+      "id": "vital-seed-10",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-23T08:15:00.000Z",
+      "heartRate": 74,
+      "spo2": 98,
+      "temperature": 36.6,
+      "systolicBp": 117,
+      "diastolicBp": 75,
+      "sleepHours": 7.3,
+      "sleepQuality": "Good",
+      "steps": 8680,
+      "hydrationMl": 1850,
+      "activityContext": "resting",
+      "symptoms": [],
+      "source": "Sample / Simulated Demo",
+      "isSampleData": true
+    },
+    {
+      "id": "vital-seed-11",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-24T08:15:00.000Z",
+      "heartRate": 70,
+      "spo2": 99,
+      "temperature": 36.7,
+      "systolicBp": 118,
+      "diastolicBp": 76,
+      "sleepHours": 7.6,
+      "sleepQuality": "Good",
+      "steps": 5800,
+      "hydrationMl": 2050,
+      "activityContext": "resting",
+      "symptoms": [],
+      "source": "Sample / Simulated Demo",
+      "isSampleData": true
+    },
+    {
+      "id": "vital-seed-12",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-25T08:15:00.000Z",
+      "heartRate": 71,
+      "spo2": 98,
+      "temperature": 36.8,
+      "systolicBp": 119,
+      "diastolicBp": 77,
+      "sleepHours": 8,
+      "sleepQuality": "Good",
+      "steps": 6520,
+      "hydrationMl": 2250,
+      "activityContext": "resting",
+      "symptoms": [],
+      "source": "Sample / Simulated Demo",
+      "isSampleData": true
+    },
+    {
+      "id": "vital-seed-13",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-26T08:15:00.000Z",
+      "heartRate": 72,
+      "spo2": 99,
+      "temperature": 36.6,
+      "systolicBp": 114,
+      "diastolicBp": 74,
+      "sleepHours": 6.9,
+      "sleepQuality": "Fair",
+      "steps": 7240,
+      "hydrationMl": 1650,
+      "activityContext": "resting",
+      "symptoms": [],
+      "source": "Sample / Simulated Demo",
+      "isSampleData": true
+    },
+    {
+      "id": "vital-seed-14",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-27T08:15:00.000Z",
+      "heartRate": 78,
+      "spo2": 97,
+      "temperature": 36.7,
+      "systolicBp": 115,
+      "diastolicBp": 75,
+      "sleepHours": 7.3,
+      "sleepQuality": "Good",
+      "steps": 7960,
+      "hydrationMl": 1850,
+      "activityContext": "resting",
+      "symptoms": [
+        "mild evening fatigue"
+      ],
+      "source": "Sample / Simulated Demo",
+      "isSampleData": true
+    },
+    {
+      "id": "vital-rohan-1",
+      "userId": "user-rohan",
+      "timestamp": "2026-11-27T09:15:00.000Z",
+      "heartRate": 74,
+      "spo2": 98,
+      "temperature": 36.8,
+      "systolicBp": 120,
+      "diastolicBp": 78,
+      "sleepHours": 7.2,
+      "sleepQuality": "Good",
+      "steps": 7100,
+      "hydrationMl": 2000,
+      "activityContext": "resting",
+      "symptoms": [],
+      "source": "Sample / Simulated Demo",
+      "isSampleData": true
+    }
+  ],
+  "alerts": [
+    {
+      "userId": "user-ananya",
+      "severity": "Critical",
+      "status": "Notification attempted",
+      "triggerMetric": "Blood Oxygen (SpO₂) + Heart Rate + Body Temperature + Reported Symptoms",
+      "whatChanged": "SpO₂ dropped to 90% (critical low threshold ≤ 90%).",
+      "whyFlagged": "SpO₂ dropped to 90% (critical low threshold ≤ 90%). Resting heart rate of 130 bpm is critically outside safe resting limits (baseline 72.2 bpm). Elevated temperature (38.7°C), +2.0°C above personal baseline (36.7°C). User reported high-attention symptom(s): Dizziness, Shortness of breath.",
+      "recommendedNextStep": "Sit or lie down safely, avoid exertion, notify your caregiver immediately, and seek urgent medical evaluation or dial 112 if symptoms worsen.",
+      "baselineValue": "98.4%",
+      "observedValue": "90%",
+      "triggeredAt": "2026-11-27T19:36:14.353Z",
+      "disclaimer": "Early-warning decision support only — not a medical diagnosis or replacement for emergency clinical care.",
+      "isSampleData": false,
+      "id": "alert-e3e7cbce",
+      "caregiverNotificationAttempted": true,
+      "caregiverNotificationConfirmed": false
+    },
+    {
+      "id": "alert-seed-1",
+      "userId": "user-ananya",
+      "severity": "Monitor",
+      "status": "Acknowledged",
+      "triggerMetric": "Sleep Duration & Resting HR",
+      "whatChanged": "Sleep duration averaged 6.1 hrs over 2 nights alongside +7 bpm resting HR shift.",
+      "whyFlagged": "Mild deviation from your 14-day personal baseline (72 bpm, 7.4 hrs sleep).",
+      "recommendedNextStep": "Prioritize hydration (500 ml water), an earlier bedtime, and a light breathing session.",
+      "baselineValue": "72 bpm · 7.4 hrs",
+      "observedValue": "79 bpm · 6.1 hrs",
+      "triggeredAt": "2026-11-26T21:15:00.000Z",
+      "caregiverNotificationAttempted": true,
+      "caregiverNotificationConfirmed": true,
+      "acknowledgedBy": "Meera Rao (Caregiver)",
+      "acknowledgedAt": "2026-11-26T21:15:00.000Z",
+      "disclaimer": "Early-warning decision support only — not a medical diagnosis.",
+      "isSampleData": true
+    }
+  ],
+  "wellness": [
+    {
+      "id": "mw-1",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-23T20:15:00.000Z",
+      "moodScore": 4,
+      "moodLabel": "Content",
+      "stressLevel": 3,
+      "energyLevel": 7,
+      "sleepQuality": 4,
+      "journalNote": "Morning walk in Cubbon Park helped clear my head before work.",
+      "selfHarmFlag": false,
+      "isSampleData": true
+    },
+    {
+      "id": "mw-2",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-25T21:15:00.000Z",
+      "moodScore": 3,
+      "moodLabel": "Stressed",
+      "stressLevel": 6,
+      "energyLevel": 5,
+      "sleepQuality": 3,
+      "journalNote": "Tight project deadlines; practiced 4-7-8 breathing before bed.",
+      "selfHarmFlag": false,
+      "isSampleData": true
+    },
+    {
+      "id": "mw-3",
+      "userId": "user-ananya",
+      "timestamp": "2026-11-27T08:15:00.000Z",
+      "moodScore": 4,
+      "moodLabel": "Calm",
+      "stressLevel": 4,
+      "energyLevel": 7,
+      "sleepQuality": 4,
+      "journalNote": "Slept better and drank warm water on waking.",
+      "selfHarmFlag": false,
+      "isSampleData": true
+    }
+  ],
+  "cycles": [
+    {
+      "id": "cyc-1",
+      "userId": "user-ananya",
+      "startDate": "2026-09-06",
+      "endDate": "2026-09-10",
+      "cycleLengthDays": 29,
+      "isSampleData": true
+    },
+    {
+      "id": "cyc-2",
+      "userId": "user-ananya",
+      "startDate": "2026-10-05",
+      "endDate": "2026-10-09",
+      "cycleLengthDays": 28,
+      "isSampleData": true
+    },
+    {
+      "id": "cyc-3",
+      "userId": "user-ananya",
+      "startDate": "2026-11-02",
+      "endDate": "2026-11-06",
+      "cycleLengthDays": 28,
+      "isSampleData": true
+    }
+  ],
+  "womenSymptoms": [
+    {
+      "id": "ws-1",
+      "userId": "user-ananya",
+      "date": "2026-11-03",
+      "bleeding": "Moderate",
+      "crampsSeverity": 4,
+      "pelvicPainSuddenSevere": false,
+      "feverWithPelvicPain": false,
+      "faintingOrDizziness": false,
+      "moodChange": "Mild fatigue",
+      "fatigueLevel": 3,
+      "sleepChange": "Needed extra rest",
+      "notes": "Warm compress helped ease mild cramping."
+    },
+    {
+      "id": "ws-2",
+      "userId": "user-ananya",
+      "date": "2026-11-26",
+      "bleeding": "None",
+      "crampsSeverity": 1,
+      "pelvicPainSuddenSevere": false,
+      "feverWithPelvicPain": false,
+      "faintingOrDizziness": false,
+      "moodChange": "Steady",
+      "fatigueLevel": 2,
+      "sleepChange": "Normal"
+    }
+  ],
+  "trustedContacts": {
+    "user-ananya": [
+      {
+        "id": "tc-1",
+        "name": "Meera Rao (Mother)",
+        "relationship": "Mother · Caregiver",
+        "phone": "+91-98000-11223 (Test)",
+        "priority": 1,
+        "verifiedTestContact": true
+      },
+      {
+        "id": "tc-2",
+        "name": "Kavya Hegde (Sister)",
+        "relationship": "Sister",
+        "phone": "+91-98000-44556 (Test)",
+        "priority": 2,
+        "verifiedTestContact": true
+      }
+    ]
+  },
+  "sosIncidents": [],
+  "helpPoints": [
+    {
+      "id": "hp-1",
+      "name": "MedPlus 24x7 Pharmacy — Indiranagar 100ft Rd",
+      "category": "Pharmacy",
+      "address": "100 Feet Rd, HAL 2nd Stage, Bengaluru",
+      "distanceKm": 0.4,
+      "verificationStatus": "Verified Partner (Demo)",
+      "open24x7": true,
+      "isDemoData": true
+    },
+    {
+      "id": "hp-2",
+      "name": "Manipal Urgent Care & Women Help Desk",
+      "category": "Hospital",
+      "address": "Old Airport Rd, Bengaluru",
+      "distanceKm": 1.6,
+      "verificationStatus": "Verified Partner (Demo)",
+      "open24x7": true,
+      "isDemoData": true
+    },
+    {
+      "id": "hp-3",
+      "name": "Namma Metro Security Help Point — Indiranagar",
+      "category": "Transport Desk",
+      "address": "CMH Road Metro Concourse, Bengaluru",
+      "distanceKm": 0.7,
+      "verificationStatus": "Verified Partner (Demo)",
+      "open24x7": false,
+      "isDemoData": true
+    },
+    {
+      "id": "hp-4",
+      "name": "Shakti Community Support Desk — Koramangala",
+      "category": "Support Centre",
+      "address": "80 Feet Rd, Koramangala 4th Block, Bengaluru",
+      "distanceKm": 2.9,
+      "verificationStatus": "Community Listed (Demo)",
+      "open24x7": false,
+      "isDemoData": true
+    }
+  ],
+  "passages": [],
+  "safeSpaceReports": [
+    {
+      "id": "ss-1",
+      "userId": "user-ananya",
+      "category": "Broken Streetlight",
+      "areaName": "12th Main Service Lane, Indiranagar",
+      "description": "Three consecutive streetlights non-functional near pedestrian crossing after 7:30 PM.",
+      "reportedAt": "2026-11-25T20:15:00.000Z",
+      "moderationStatus": "Community Advisory Verified",
+      "privacyNote": "Reporter identity anonymized; infrastructure issue only.",
+      "isDemoData": true
+    },
+    {
+      "id": "ss-2",
+      "userId": "user-ananya",
+      "category": "Unsafe Transport Stop",
+      "areaName": "Domlur Flyover Bus Bay",
+      "description": "Poor visibility and low evening footfall; recommended waiting near main lighted kiosk.",
+      "reportedAt": "2026-11-22T21:15:00.000Z",
+      "moderationStatus": "Under Moderation Review",
+      "privacyNote": "Unverified report held under moderation notice; not displayed as confirmed incident.",
+      "isDemoData": true
+    }
+  ],
+  "routineConfigs": [
+    {
+      "userId": "user-ananya",
+      "enabled": true,
+      "paused": false,
+      "consentGranted": true,
+      "allowOptedInLocation": true,
+      "allowPlannedJourneys": true,
+      "allowWearableActivity": true,
+      "checkInWindowMinutes": 15,
+      "escalationTimeoutMinutes": 10,
+      "demoMode": true,
+      "updatedAt": "2026-11-26T09:15:00.000Z"
+    }
+  ],
+  "routineEvents": [
+    {
+      "userId": "user-ananya",
+      "detectedAt": "2026-11-27T19:36:14.708Z",
+      "signals": [
+        "Expected arrival overdue by 18 min",
+        "2 missed Safe Passage check-in(s)",
+        "Prolonged inactivity (20 min) during journey",
+        "Elevated heart rate (130 bpm) with no movement"
+      ],
+      "summary": "Routine check-in requested: Expected arrival overdue by 18 min; 2 missed Safe Passage check-in(s); Prolonged inactivity (20 min) during journey; Elevated heart rate (130 bpm) with no movement.",
+      "status": "User Safe",
+      "escalatedToContacts": [
+        "Meera Rao (Mother)",
+        "Kavya Hegde (Sister)"
+      ],
+      "isSimulatedDemo": true,
+      "id": "rse-406aa811",
+      "userResponse": "I'm safe",
+      "respondedAt": "2026-11-27T19:36:14.940Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-1802b19b",
+      "userId": "user-ananya",
+      "category": "Routine Safety",
+      "title": "Discreet Routine Safety Check-In",
+      "message": "Routine check-in requested: Expected arrival overdue by 18 min; 2 missed Safe Passage check-in(s); Prolonged inactivity (20 min) during journey; Elevated heart rate (130 bpm) with no movement.",
+      "createdAt": "2026-11-27T19:36:14.708Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-c132a319",
+      "userId": "user-ananya",
+      "category": "Health Warning",
+      "title": "Critical: Blood Oxygen (SpO₂) + Heart Rate + Body Temperature + Reported Symptoms",
+      "message": "SpO₂ dropped to 90% (critical low threshold ≤ 90%).",
+      "createdAt": "2026-11-27T19:36:14.354Z",
+      "read": false,
+      "deliveryState": "Attempted"
+    },
+    {
+      "id": "notif-1",
+      "userId": "user-ananya",
+      "category": "Wellness",
+      "title": "Afternoon hydration check",
+      "message": "You have logged 1,650 ml today. Aim for another 400 ml before evening.",
+      "createdAt": "2026-11-27T11:15:00.000Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-2",
+      "userId": "user-ananya",
+      "category": "Caregiver",
+      "title": "Meera Rao acknowledged sleep monitor note",
+      "message": "Your linked caregiver reviewed yesterday’s mild resting heart rate note.",
+      "createdAt": "2026-11-26T21:15:00.000Z",
+      "read": false,
+      "deliveryState": "Delivered"
+    },
+    {
+      "id": "notif-3",
+      "userId": "user-ananya",
+      "category": "Cycle",
+      "title": "CycleSense estimated window approaching",
+      "message": "Based on your logged history, your estimated next period window starts in ~3 days (±2 days).",
+      "createdAt": "2026-11-27T07:15:00.000Z",
+      "read": true,
+      "deliveryState": "Delivered"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud-713bd62d",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "AUTH_DEMO_LOGIN",
+      "resource": "ananya@pulseora.in",
+      "timestamp": "2026-11-27T19:38:53.029Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-24f88b4c",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "AUTH_DEMO_LOGIN",
+      "resource": "ananya@pulseora.in",
+      "timestamp": "2026-11-27T19:38:36.432Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-ed51932a",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "AUTH_DEMO_LOGIN",
+      "resource": "ananya@pulseora.in",
+      "timestamp": "2026-11-27T19:38:25.569Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-37b4d9eb",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "AUTH_DEMO_LOGIN",
+      "resource": "ananya@pulseora.in",
+      "timestamp": "2026-11-27T19:37:25.450Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-f1740f15",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "AUTH_DEMO_LOGIN",
+      "resource": "ananya@pulseora.in",
+      "timestamp": "2026-11-27T19:37:01.958Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-20d86347",
+      "actorId": "user-meera",
+      "actorRole": "caregiver",
+      "action": "ACCESS_ALERTS",
+      "resource": "user-rohan",
+      "timestamp": "2026-11-27T19:36:55.284Z",
+      "outcome": "Denied"
+    },
+    {
+      "id": "aud-8529eac8",
+      "actorId": "user-meera",
+      "actorRole": "caregiver",
+      "action": "ACCESS_VITALS",
+      "resource": "user-rohan",
+      "timestamp": "2026-11-27T19:36:55.283Z",
+      "outcome": "Denied"
+    },
+    {
+      "id": "aud-9196840d",
+      "actorId": "user-meera",
+      "actorRole": "caregiver",
+      "action": "AUTH_LOGIN",
+      "resource": "meera@pulseora.in",
+      "timestamp": "2026-11-27T19:36:55.270Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-5b8de9d0",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "ROUTINE_EVENT_RESPONSE",
+      "resource": "rse-406aa811:I'm safe",
+      "timestamp": "2026-11-27T19:36:14.940Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-1780e7b6",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "VITAL_LOGGED",
+      "resource": "vital-2ae4c998",
+      "timestamp": "2026-11-27T19:36:14.355Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-32b27561",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "AUTH_DEMO_LOGIN",
+      "resource": "ananya@pulseora.in",
+      "timestamp": "2026-11-27T19:36:07.263Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-2fd77af2",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "AUTH_DEMO_LOGIN",
+      "resource": "ananya@pulseora.in",
+      "timestamp": "2026-11-27T19:35:17.248Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-1",
+      "actorId": "user-ananya",
+      "actorRole": "patient",
+      "action": "CONSENT_UPDATED",
+      "resource": "WomenCare menstrual sharing kept private (caregiver=false, doctor=false)",
+      "timestamp": "2026-11-25T10:15:00.000Z",
+      "outcome": "Allowed"
+    },
+    {
+      "id": "aud-2",
+      "actorId": "user-meera",
+      "actorRole": "caregiver",
+      "action": "ALERT_ACKNOWLEDGED",
+      "resource": "alert-seed-1",
+      "timestamp": "2026-11-26T21:15:00.000Z",
+      "outcome": "Allowed"
+    }
+  ]
+}
